@@ -1,0 +1,62 @@
+<svg class="coach-art" viewBox="0 0 246 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1=".4" y1="0" x2=".62" y2="1">
+      <stop stop-color="#FFF18A"/><stop offset=".52" stop-color="#FFDB4C"/><stop offset="1" stop-color="#FFBE24"/>
+    </linearGradient>
+    <linearGradient id="band" x1=".2" y1="0" x2=".72" y2="1">
+      <stop stop-color="#69BDFF"/><stop offset=".32" stop-color="#3D91FF"/><stop offset="1" stop-color="#2461DC"/>
+    </linearGradient>
+    <linearGradient id="watch" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#91DBFF"/><stop offset=".52" stop-color="#549FFF"/><stop offset="1" stop-color="#276CEE"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#243858" stroke-width="4">
+    <!-- 发带的两条飘带 -->
+    <path d="M55 78C32 75 27 55 9 67c5-18 27-27 50-4l7 10Z" fill="url(#band)"/>
+    <path d="M53 72C42 68 32 89 12 84c8 17 31 17 49-2Z" fill="#438AF7"/>
+    <path d="M49 71c-8-4-12-7-17-7.5M49 81q-8 6-14 7" stroke="#2359BA" stroke-width="2.7"/>
+    <!-- 金色的小翅膀 -->
+    <path d="M74 126c-13 0-24-6-34-16-6-6-12-3-10 6-9-5-13 0-8 10-10 2-3 15 5 20 16 10 32 8 54-3Z" fill="url(#gold)"/>
+    <path d="M37 138c10 6 20 4 30 0" stroke="#F9AC25" stroke-width="4"/>
+    <!-- 头顶和羽毛 -->
+    <path d="M54 95C48 64 58 40 83 29 81 18 72 13 68 12c9-5 23-4 32 6 2-6 8-11 16-11-4 5-5 11-2 14 36-1 62 18 69 49l-6 26Z" fill="url(#gold)"/>
+    <path d="M70 50q8-11 21-14m29-5q13 0 24 6" stroke="#FFF9BD" stroke-width="5"/>
+    <path d="M54 82C42 106 48 127 62 139c-8 7-13 17-14 29l131 1c0-12-5-24-12-33 18-12 23-37 13-69Z" fill="url(#gold)"/>
+    <path d="M57 102q-5 29 30 39c-11 7-19 16-21 28h-15q1-18 13-31-16-14-12-36Z" fill="#FFA723" opacity=".55" stroke="none"/>
+    <path d="M86 168c11-28 48-32 68 0" fill="#FFF4B3" stroke="none"/>
+    <!-- 蓝色发带 -->
+    <path d="M49 66c25-20 77-26 125-15 7 2 10 4 11 10l1 12c0 4-3 6-7 5-44-7-96 1-125 14-5 2-8-1-9-5l-1-10c-.5-5 .5-8 5-11Z" fill="url(#band)"/>
+    <path d="M53 71q14-9 38-13m10-1.8 5-.7M161 54q10 1 16 3" stroke="#A5DDFF" stroke-width="3"/>
+    <path d="M131 52.5 118 65l8-1-3 10.5 16-15-9 1.3 4.5-8.7Z" fill="#FFF" stroke="none"/>
+    <!-- 眼睛与笑脸 -->
+    <g class="bird-eyes" stroke="none" fill="#1A3155">
+      <ellipse cx="92" cy="105" rx="7.5" ry="10"/><ellipse cx="155" cy="99.3" rx="7.3" ry="9.7"/>
+      <circle cx="94" cy="101" r="2.4" fill="#FFF"/><circle cx="157" cy="95.5" r="2.4" fill="#FFF"/>
+    </g>
+    <g fill="#FF9173" stroke="none">
+      <ellipse cx="76" cy="120" rx="11.5" ry="6.2" transform="rotate(-7 76 120)"/>
+      <ellipse cx="169" cy="111" rx="10.2" ry="5.6" transform="rotate(-9 169 111)"/>
+    </g>
+    <path d="M112 114q4 16 14 15 11-.7 12-18Z" fill="#F07D34" stroke-width="3.5"/>
+    <path d="M110 113c3-4 9-8 13-8s12 2 16 6c2.5 3-1 6-11 7-13 1-21-2-18-5Z" stroke-width="3.5" fill="#FF9B35"/>
+    <!-- 秒表 -->
+    <g transform="rotate(15 186 140)">
+      <path d="M180 108V94h12v14m12 3 8-8 8 8-9 8" fill="#448CFA"/>
+      <rect x="176" y="90" width="20" height="10" rx="3" fill="#80BFFF" stroke-width="3.4"/>
+      <rect x="210" y="102" width="13" height="8" rx="2" transform="rotate(44 216 106)" fill="#B3DCFF" stroke-width="3"/>
+      <circle cx="186" cy="139" r="34" fill="url(#watch)"/>
+      <circle cx="186" cy="139" r="26" fill="white" stroke-width="3.3"/>
+      <path d="M186 118v3m0 36v3m-21-21h3m36 0h3" stroke-width="3"/>
+      <path d="M186 139v-12m0 12 10 6" stroke-width="4"/>
+      <circle cx="186" cy="139" r="3.7" stroke="none" fill="#FF7747"/>
+    </g>
+    <!-- 扶在卡片上的爪子 -->
+    <path d="M56 161c5-13 27-16 38-6 6 6 3 13-3 16-1 6-10 8-15 5-7 4-16 1-18-5-4-1-5-6-2-10Z" fill="url(#gold)"/>
+    <path d="m73 171 2.5 4m12.5-8 2.4 3" stroke-width="3"/>
+    <path d="M210 144c13-8 21-6 20 2 7 1 8 9 1 14-7 8-22 11-29 5-6-6-1-16 8-21Z" fill="url(#gold)" stroke-width="3.8"/>
+    <path d="m224 150 5-4" stroke-width="3"/>
+    <g stroke="#EDA62C" stroke-width="4.2">
+      <path d="m197 35 7-13m4 26 15-5"/>
+    </g>
+  </g>
+</svg>

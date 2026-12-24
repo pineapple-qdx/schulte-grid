@@ -1,0 +1,3400 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EAF6FF">
+  <meta name="description" content="舒尔特表格游戏。15 个关卡，从 3×3 到 7×7。不限时，可自由选关，每次完成的用时只保存在当前浏览器。">
+  <meta name="referrer" content="no-referrer">
+  <title>舒尔特方格</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%222%22%20y%3D%225%22%20rx%3D%225.5%22%20fill%3D%22%233278F7%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%222%22%20y%3D%2227%22%20rx%3D%225.5%22%20fill%3D%22%23255AD7%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%2224%22%20y%3D%2227%22%20rx%3D%225.5%22%20fill%3D%22%23499BFF%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%2226%22%20y%3D%222%22%20rx%3D%225.5%22%20fill%3D%22%23FFBC30%22%20transform%3D%22rotate(12%2035.5%2011.5)%22%2F%3E%0A%3C%2Fsvg%3E" type="image/svg+xml">
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #1a3355;
+  --secondary: #546c8c;
+  --blue: #2062db;
+  --deep: #194fbd;
+  --line: #dfeaf8;
+  --paper: #fff;
+  --step: 6px;
+  --ease: cubic-bezier(0.23, 0.7, 0.29, 1);
+  --digits: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  --font: 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', system-ui, sans-serif;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --vh: 100vh;
+}
+@supports (height: 100svh) {
+  :root {
+    --vh: 100svh;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+html,
+body {
+  padding: 0;
+  margin: 0;
+  min-height: 100%;
+}
+html {
+  background: #ebf6ff;
+}
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+}
+button,
+select {
+  font: inherit;
+  color: inherit;
+  touch-action: manipulation;
+}
+button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  background: none;
+  padding: 0;
+  border: 0;
+  text-decoration: none;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background 0.16s,
+    color 0.16s,
+    transform 0.16s var(--ease),
+    box-shadow 0.16s var(--ease);
+}
+button:focus-visible,
+select:focus-visible {
+  outline: 3px solid #0b51bf;
+  outline-offset: 4px;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.45;
+}
+button:active:not(:disabled) {
+  transform: translateY(2px);
+}
+h1,
+h2,
+h3,
+p,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+strong,
+b {
+  font-weight: 700;
+}
+svg {
+  display: block;
+}
+.defs,
+.sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.icon {
+  width: 1.26em;
+  height: 1.26em;
+  display: inline-block;
+  stroke: currentColor;
+  stroke-width: 2.05;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.app {
+  display: flex;
+  position: relative;
+  min-height: var(--vh);
+  flex-direction: column;
+  padding: calc(32px + var(--safe-top)) max(5vw, env(safe-area-inset-left)) calc(38px + var(--safe-bottom))
+    max(5vw, env(safe-area-inset-right));
+  --side: clamp(405px, min(46.2vw, calc(var(--vh) - 220px)), 580px);
+  --dash: clamp(305px, calc(var(--side) * 0.66), 376px);
+  --space: clamp(38px, 6vw, 99px);
+}
+.sky {
+  position: fixed;
+  overflow: hidden;
+  pointer-events: none;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 57% 58% at 50% 48%, #f8fcff 0%, #eff8ff80 60%, transparent 100%),
+    linear-gradient(180deg, #e7f5ff 0%, #eaf6ff 55%, #d7edff 100%);
+}
+.sky > * {
+  position: absolute;
+}
+.clouds {
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: clamp(170px, 29vh, 360px);
+}
+.sky-cloud {
+  opacity: 0.78;
+}
+.sky-left {
+  top: 18%;
+  width: min(15%, 245px);
+  left: -3%;
+}
+.sky-right {
+  top: 25%;
+  width: min(11%, 220px);
+  right: -1.5%;
+  opacity: 0.76;
+}
+.plane {
+  left: -1%;
+  bottom: 9%;
+  width: min(14.6vw, 230px);
+  opacity: 0.9;
+}
+.sky-stars {
+  right: 2.5%;
+  bottom: 24%;
+  width: min(8.6vw, 132px);
+}
+@media (min-width: 1021px) and (max-width: 1380px) {
+  .plane {
+    width: 10.3vw;
+    bottom: 7%;
+  }
+  .sky-stars {
+    width: 7vw;
+    right: 1.3%;
+  }
+}
+.topbar {
+  width: min(100%, 1260px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  z-index: 1;
+}
+.brand,
+.topbar nav,
+.nav-link {
+  display: flex;
+  align-items: center;
+}
+.brand {
+  gap: 12px;
+  white-space: nowrap;
+}
+.brand > svg {
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+}
+.brand h1 {
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: 0.045em;
+  color: #1c385e;
+}
+.topbar nav {
+  gap: 14px;
+}
+.nav-link {
+  height: 46px;
+  padding: 0 19px;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  border-radius: 24px;
+  color: #365379;
+  background: #ffffffdf;
+  box-shadow:
+    0 2px 0 #c6dcf4,
+    0 4px 12px #699ace0a;
+}
+.nav-link .icon {
+  font-size: 16px;
+}
+.full {
+  width: 46px;
+  padding: 0;
+}
+.stage {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space);
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+  padding: 34px 0 54px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.dashboard {
+  width: var(--dash);
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  position: relative;
+}
+.coach {
+  position: relative;
+  height: calc(var(--dash) * 0.336);
+  display: flex;
+  align-items: center;
+  z-index: 1;
+  pointer-events: none;
+}
+.coach-art {
+  position: absolute;
+  width: 51%;
+  left: 0;
+  bottom: -8%;
+  overflow: visible;
+}
+.bird-eyes {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: blink 6.5s infinite;
+}
+@keyframes blink {
+  0%,
+  44%,
+  46%,
+  100% {
+    transform: scaleY(1);
+  }
+  45% {
+    transform: scaleY(0.08);
+  }
+}
+.speech {
+  position: absolute;
+  right: 0;
+  bottom: 27%;
+  width: 47.5%;
+  height: clamp(46px, calc(var(--dash) * 0.143), 54px);
+  border-radius: 19px 19px 19px 6px;
+  background: #fff;
+  box-shadow: 0 3px 0 #c3dff7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  color: #32527a;
+  font-size: clamp(14px, calc(var(--dash) * 0.046), 17px);
+  font-weight: 600;
+}
+.speech::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  bottom: 5px;
+  width: 16px;
+  height: 17px;
+  background: #fff;
+  clip-path: polygon(0 85%, 100% 0, 100% 92%);
+}
+.speech b,
+.rule strong {
+  color: var(--blue);
+  font-family: var(--digits);
+  margin: 0 0.22em;
+  font-size: 1.2em;
+}
+.panel {
+  border-radius: 28px;
+  padding: calc(var(--dash) * 0.079) calc(var(--dash) * 0.082) calc(var(--dash) * 0.071);
+  background: #fff;
+  box-shadow:
+    0 var(--step) 0 #c3ddf5,
+    0 13px 28px #4879ba0f;
+}
+.heading,
+.caption,
+.actions,
+.progress,
+.readouts {
+  display: flex;
+  align-items: center;
+}
+.heading {
+  gap: 15px;
+}
+.heading h2 {
+  font-size: clamp(31px, calc(var(--dash) * 0.101), 40px);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: 0.012em;
+}
+.heading h2 span {
+  font-family: var(--digits);
+  font-size: 1.13em;
+  line-height: 1;
+}
+.size-badge {
+  border-radius: 10px;
+  color: #1c5cca;
+  background: #e7f1ff;
+  padding: 5px 12px;
+  font-family: var(--digits);
+  font-weight: 700;
+  font-size: clamp(16px, calc(var(--dash) * 0.05), 19px);
+  line-height: 1.15;
+  white-space: nowrap;
+}
+.rule {
+  font-size: clamp(16px, calc(var(--dash) * 0.05), 19px);
+  color: var(--secondary);
+  font-weight: 500;
+  margin-top: 10px;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+.rule strong {
+  margin: 0 0.05em;
+  font-size: 1.1em;
+}
+.meta {
+  padding-bottom: calc(var(--dash) * 0.056);
+  border-bottom: 2px dashed #e4edf8;
+}
+.readouts {
+  padding-top: calc(var(--dash) * 0.054);
+  position: relative;
+}
+.target,
+.time {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+.target {
+  width: 38%;
+}
+.target::after {
+  content: '';
+  position: absolute;
+  width: 2px;
+  height: 48%;
+  bottom: 11%;
+  left: 33%;
+  background: #e7effa;
+}
+.time {
+  flex: 1;
+  padding-left: 5.5%;
+}
+.caption {
+  gap: 6px;
+  color: var(--secondary);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.caption .icon {
+  width: 1.22em;
+  height: 1.22em;
+  stroke-width: 2.15;
+}
+.target > strong,
+.digits,
+.count,
+.record-value,
+.result-time {
+  font-family: var(--digits);
+  font-variant-numeric: tabular-nums lining-nums;
+}
+.target > strong,
+.digits {
+  font-size: calc(var(--dash) * 0.098);
+  height: 1.27em;
+  line-height: 1.27;
+  letter-spacing: -0.035em;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.target > strong {
+  color: #236cf3;
+  font-size: calc(var(--dash) * 0.13);
+  line-height: 0.96;
+  height: 0.96em;
+  padding-left: 1px;
+}
+.digits {
+  display: flex;
+  align-items: baseline;
+  letter-spacing: -0.034em;
+}
+#fraction {
+  font-size: 0.78em;
+  letter-spacing: -0.028em;
+}
+.digits.long {
+  font-size: calc(var(--dash) * 0.081);
+  height: 1.54em;
+  line-height: 1.54;
+}
+.progress {
+  gap: 15px;
+  font-size: 15px;
+  margin-top: calc(var(--dash) * 0.055);
+  font-weight: 600;
+}
+.track {
+  flex: 1;
+  min-width: 0;
+  background: #e9f1fb;
+  border-radius: 99px;
+  height: 10px;
+  overflow: hidden;
+}
+.track > div {
+  height: 100%;
+  background: #3a84fc;
+  width: 0;
+  border-radius: 99px;
+  transition: width 0.22s var(--ease);
+}
+.count {
+  display: flex;
+  align-items: baseline;
+  color: #526d91;
+  gap: 7px;
+  line-height: 1;
+  font-size: 17px;
+}
+.slash {
+  color: #90a8c6;
+  font-weight: 400;
+}
+.count b {
+  color: #286def;
+}
+.actions {
+  margin-top: calc(var(--dash) * 0.068);
+  gap: 15px;
+}
+.btn {
+  border-radius: 17px;
+  background: #fff;
+  color: #2c5691;
+  height: 56px;
+  padding: 0 20px;
+  gap: 9px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  box-shadow:
+    0 4px 0 #c0d8ef,
+    0 6px 13px #5288c814;
+  font-size: 17px;
+}
+.actions .btn {
+  font-size: clamp(15px, calc(var(--dash) * 0.048), 18px);
+  padding: 0 8px;
+  height: clamp(50px, calc(var(--dash) * 0.158), 60px);
+}
+.actions .primary {
+  flex: 1.17;
+}
+.actions .btn:nth-child(2) {
+  flex: 1;
+}
+.btn.primary {
+  background: linear-gradient(180deg, #276ff0, #205fe3);
+  color: #fff;
+  box-shadow:
+    0 5px 0 #154dbb,
+    0 8px 16px #1c70ed26;
+}
+.btn .icon {
+  stroke-width: 2.15;
+}
+.btn:active:not(:disabled) {
+  box-shadow: 0 2px 0 #bdcee5;
+  transform: translateY(2px);
+}
+.btn.primary:active:not(:disabled) {
+  box-shadow: 0 2px 0 #184fbf;
+  transform: translateY(3px);
+}
+/* 方格按可用宽高中的较小值缩放。小格优先保留触控面积。 */
+.play-area {
+  width: var(--side);
+  height: var(--side);
+  position: relative;
+  flex: none;
+  --rim: calc(var(--side) * 0.031);
+  --gap: calc(var(--side) * 0.021);
+  --outer: calc(var(--side) * 0.064);
+  --round: calc(var(--side) * 0.035);
+  --key: clamp(3px, calc(var(--side) * 0.012), 7px);
+  --edge: clamp(5px, calc(var(--side) * 0.018), 11px);
+  --cell-font: calc(var(--side) * 0.151);
+  border-radius: var(--outer);
+  background: linear-gradient(150deg, #63abff 0%, #438dff 40%, #2872ed 97%);
+  padding: var(--rim);
+  box-shadow:
+    inset 0 3px 1px #ffffff59,
+    0 var(--edge) 0 #2162cd,
+    0 calc(var(--edge) + 10px) 30px #2a73dc26,
+    0 28px 65px #1f72db12;
+}
+.play-area[data-size='4'] {
+  --cell-font: calc(var(--side) * 0.108);
+  --rim: calc(var(--side) * 0.026);
+  --gap: calc(var(--side) * 0.018);
+  --round: calc(var(--side) * 0.027);
+  --key: clamp(3px, calc(var(--side) * 0.009), 5px);
+}
+.play-area[data-size='5'] {
+  --cell-font: calc(var(--side) * 0.087);
+  --rim: calc(var(--side) * 0.022);
+  --gap: calc(var(--side) * 0.015);
+  --outer: calc(var(--side) * 0.053);
+  --round: calc(var(--side) * 0.022);
+  --key: clamp(2px, calc(var(--side) * 0.007), 4px);
+}
+.play-area[data-size='6'] {
+  --cell-font: calc(var(--side) * 0.074);
+  --rim: calc(var(--side) * 0.02);
+  --gap: calc(var(--side) * 0.013);
+  --outer: calc(var(--side) * 0.047);
+  --round: calc(var(--side) * 0.018);
+  --key: clamp(2px, calc(var(--side) * 0.006), 3.5px);
+}
+.play-area[data-size='7'] {
+  --cell-font: calc(var(--side) * 0.064);
+  --rim: calc(var(--side) * 0.017);
+  --gap: calc(var(--side) * 0.011);
+  --outer: calc(var(--side) * 0.04);
+  --round: calc(var(--side) * 0.016);
+  --key: clamp(1.5px, calc(var(--side) * 0.0055), 3px);
+}
+.board {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  gap: var(--gap);
+  grid-template: repeat(var(--n), minmax(0, 1fr)) / repeat(var(--n), minmax(0, 1fr));
+}
+.tile {
+  font: 700 var(--cell-font)/1 var(--digits);
+  font-variant-numeric: tabular-nums;
+  color: #1d3659;
+  background: #fff;
+  position: relative;
+  border-radius: var(--round);
+  isolation: isolate;
+  align-self: stretch;
+  box-shadow:
+    0 var(--key) 0 #c6defe,
+    0 calc(var(--key) + 2px) 2px #1c60c54a;
+  margin-bottom: var(--key);
+  min-height: 0;
+  min-width: 0;
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s,
+    background-color 0.15s;
+}
+.tile > span {
+  display: block;
+  transition: opacity 0.2s var(--ease);
+  transform: translateY(-0.035em);
+  pointer-events: none;
+}
+/* 在触屏上让每个按键也响应相邻间隙的一半。 */
+@media (any-pointer: coarse) {
+  .tile::after {
+    content: '';
+    position: absolute;
+    inset: calc(var(--gap) * -0.5) calc(var(--gap) * -0.5) calc(-1 * var(--key) - var(--gap) * 0.5);
+  }
+}
+.tile:focus-visible {
+  outline-color: #163c92;
+  outline-offset: -3px;
+}
+.tile:active:not(:disabled) {
+  transform: translateY(calc(var(--key) * 0.72));
+  box-shadow: 0 calc(var(--key) * 0.28) 0 #adc9f4;
+}
+.board[data-mode='0'] .done > span {
+  opacity: 0;
+}
+.board[data-mode='0'] .done {
+  background: #eaf4ff;
+  cursor: default;
+}
+.board[data-mode='1'] .done > span {
+  opacity: 0.68;
+}
+.tile.hit {
+  animation: hit 0.22s var(--ease);
+}
+.tile.miss {
+  animation: miss 0.29s ease;
+}
+@keyframes hit {
+  0%,
+  42% {
+    background: #ceebff;
+    transform: translateY(calc(var(--key) * 0.65));
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes miss {
+  0%,
+  42% {
+    background: #ffe2df;
+    color: #c13f3e;
+  }
+  25%,
+  68% {
+    transform: translateX(-2px);
+  }
+  45%,
+  84% {
+    transform: translateX(2px);
+  }
+}
+.board.dealt {
+  animation: deal 0.24s var(--ease);
+}
+@keyframes deal {
+  from {
+    opacity: 0.76;
+    transform: scale(0.982);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+.cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  border-radius: inherit;
+  background: linear-gradient(150deg, #579fff, #236bec);
+  color: #fff;
+  font-weight: 700;
+  font-size: clamp(21px, calc(var(--side) * 0.055), 32px);
+}
+.cover > .icon {
+  font-size: 1.5em;
+}
+.cover .btn {
+  color: #1956bd;
+  margin-top: 6px;
+  min-width: 43%;
+}
+.stage[data-state='paused'] .board {
+  visibility: hidden;
+}
+.stage[data-state='running'] .bird-eyes {
+  animation: none;
+}
+@media (hover: hover) {
+  .nav-link:hover,
+  .btn:not(.primary, .danger):hover {
+    background: #f8fbff;
+    color: var(--blue);
+  }
+  .nav-link:hover,
+  .btn:hover {
+    transform: translateY(-1.5px);
+  }
+  .btn.primary:hover {
+    background: linear-gradient(180deg, #2369e9, #1856d8);
+  }
+  .tile:hover {
+    background-color: #f6fbff;
+  }
+}
+
+/* 关卡、记录、帮助和结算共用对话框。 */
+body.modal {
+  overflow: hidden;
+}
+.dialog {
+  width: min(464px, calc(100vw - 32px));
+  max-width: none;
+  max-height: calc(var(--vh) - 36px - var(--safe-top) - var(--safe-bottom));
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: #fff;
+  position: fixed;
+  inset: 0;
+  color: var(--ink);
+  z-index: 5;
+  border-radius: 27px;
+  box-shadow:
+    0 7px 0 #cde3fa,
+    0 25px 85px #183f7c38;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.dialog[open] {
+  animation: appear 0.2s var(--ease);
+}
+.dialog::backdrop {
+  background: #18396466;
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
+}
+@keyframes appear {
+  from {
+    opacity: 0.3;
+    transform: translateY(9px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+body.modal-fallback::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: #18396466;
+  z-index: 4;
+}
+.dialog:not([open]) {
+  display: none;
+}
+.dialog-inner {
+  padding: 27px 28px 30px;
+  position: relative;
+}
+.dialog-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+.dialog h2 {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.close {
+  height: 36px;
+  width: 36px;
+  border-radius: 50%;
+  background: #edf4fc;
+  color: #4a678c;
+}
+.close .icon {
+  font-size: 17px;
+  stroke-width: 2.2;
+}
+.close:hover {
+  background: #e1eeff;
+  color: var(--blue);
+}
+.dialog .btn {
+  height: 48px;
+  font-size: 16px;
+  border-radius: 14px;
+}
+.dialog .btn:not(.primary, .danger) {
+  background: #edf5ff;
+  color: #215cba;
+}
+.dialog .dialog-action {
+  display: flex;
+  width: 100%;
+  margin-top: 22px;
+}
+.subtitle,
+.note {
+  font-size: 14px;
+  color: var(--secondary);
+  line-height: 1.65;
+}
+.note {
+  font-size: 13px;
+}
+.note.warn {
+  color: #a34921;
+}
+.subtitle {
+  margin-bottom: 17px;
+}
+.levels {
+  display: grid;
+  gap: 11px 9px;
+  align-items: center;
+  grid-template-columns: 56px repeat(3, 1fr);
+  text-align: center;
+}
+.grid-label {
+  font-size: 14px;
+  color: #597293;
+  font-weight: 600;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  justify-content: center;
+}
+.row-label {
+  font: 700 17px var(--digits);
+  letter-spacing: 0.015em;
+}
+.level {
+  border: 2px solid transparent;
+  color: #284977;
+  background: #eff6ff;
+  box-shadow: 0 3px 0 #cfe2fa;
+  border-radius: 13px;
+  height: 51px;
+  font-weight: 700;
+  font-size: 16px;
+  position: relative;
+  gap: 4px;
+}
+.level.chosen {
+  background: #2369e9;
+  color: #fff;
+  box-shadow: 0 3px 0 #1e54c3;
+}
+.level .icon {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 13px;
+  height: 13px;
+  color: #118966;
+}
+.level.chosen .icon {
+  color: #fff;
+}
+@media (hover: hover) {
+  .level:not(.chosen):hover {
+    background: #deedff;
+    border-color: #94bef8;
+  }
+}
+.level:active {
+  box-shadow: none;
+}
+.levels + .note {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 20px;
+}
+.levels + .note .icon {
+  color: #118966;
+}
+.help-list {
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 17px;
+}
+.help-line {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  align-items: start;
+  gap: 12px;
+}
+.help-line > .icon {
+  width: 35px;
+  height: 35px;
+  padding: 7px;
+  border-radius: 11px;
+  background: #ebf4ff;
+  color: #2168de;
+}
+.help-line h3 {
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.help-line p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--secondary);
+}
+.modes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  color: #496384;
+  text-align: center;
+  margin: 10px 0 0;
+}
+.modes span {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+}
+.modes i {
+  display: block;
+  width: 46px;
+  line-height: 40px;
+  border-radius: 10px;
+  border: 2px solid #c7defc;
+  background: #f4f9ff;
+  font: 700 22px/40px var(--digits);
+  color: var(--ink);
+}
+.modes span:first-child i {
+  color: transparent;
+}
+.modes span:nth-child(2) i {
+  color: #647590;
+}
+.help-footer {
+  padding-top: 14px;
+  margin-top: 18px;
+  border-top: 1px solid var(--line);
+}
+.record-head,
+.record-foot,
+.record-row,
+.record-head label,
+.plain,
+.empty {
+  display: flex;
+  align-items: center;
+}
+.record-head,
+.record-foot,
+.record-row {
+  justify-content: space-between;
+  gap: 12px;
+}
+.record-head {
+  margin-bottom: 8px;
+  font-size: 14px;
+  color: var(--secondary);
+}
+.record-head label {
+  position: relative;
+  color: var(--ink);
+  font-weight: 600;
+}
+.record-head select {
+  position: relative;
+  appearance: none;
+  -webkit-appearance: none;
+  padding: 9px 35px 9px 13px;
+  border: none;
+  background: #eff6ff;
+  border-radius: 10px;
+  cursor: pointer;
+  line-height: 1.3;
+  color: #2359ac;
+  font-size: 16px;
+}
+.record-head label .icon {
+  right: 9px;
+  position: absolute;
+  pointer-events: none;
+  color: #2359ac;
+}
+.record-list {
+  max-height: min(40vh, 380px);
+  min-height: 158px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.record-row {
+  padding: 13px 3px 13px 0;
+  border-bottom: 1px solid var(--line);
+}
+.record-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+.record-title span {
+  font-family: var(--digits);
+  color: var(--secondary);
+  margin-left: 9px;
+  font-size: 14px;
+  font-weight: 500;
+}
+.record-row time {
+  font: 13px var(--digits);
+  color: var(--secondary);
+  display: block;
+  margin-top: 3px;
+}
+.record-value {
+  font-size: 22px;
+  font-weight: 650;
+  white-space: nowrap;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.empty {
+  min-height: 180px;
+  gap: 9px;
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.empty > .icon {
+  font-size: 30px;
+  color: #76a7ea;
+  margin-bottom: 5px;
+  stroke-width: 1.65;
+}
+.record-foot {
+  margin-top: 18px;
+}
+.plain {
+  font-size: 14px;
+  font-weight: 600;
+  color: #305384;
+  min-height: 38px;
+  gap: 5px;
+}
+.plain:hover {
+  color: var(--blue);
+}
+.plain.delete {
+  color: #ab4950;
+}
+.plain.delete .icon {
+  font-size: 13px;
+}
+.load {
+  margin: 8px auto;
+  display: flex;
+}
+.prompt {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--secondary);
+}
+.duo {
+  display: flex;
+  margin-top: 22px;
+  gap: 12px;
+}
+.duo .btn {
+  flex: 1;
+  padding: 0 10px;
+}
+.danger {
+  background: #c43e49;
+  color: white;
+  box-shadow: 0 4px 0 #a12e3a;
+}
+.dialog[data-page='result'] {
+  width: min(408px, calc(100vw - 32px));
+  text-align: center;
+}
+.win-icon {
+  display: flex;
+  width: 70px;
+  height: 70px;
+  background: #2d78f9;
+  border-radius: 50%;
+  color: #fff;
+  align-items: center;
+  justify-content: center;
+  margin: 4px auto 21px;
+  box-shadow:
+    0 5px 0 #1e55c9,
+    0 0 0 10px #edf5ff;
+}
+.win-icon .icon {
+  font-size: 34px;
+  stroke-width: 3;
+}
+.result-time {
+  font-size: clamp(38px, 10vw, 48px);
+  font-weight: 750;
+  line-height: 1.16;
+  color: var(--blue);
+  margin: 12px 0 5px;
+  letter-spacing: -0.035em;
+}
+.result-block {
+  margin: 18px 0 0;
+  background: #f2f8ff;
+  padding: 15px 8px;
+  border-radius: 17px;
+}
+.result-block .result-time {
+  margin: 1px 0 3px;
+}
+.recommend {
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: #4f6684;
+}
+.recommend + .dialog-action {
+  margin-top: 10px;
+}
+.result-links {
+  display: flex;
+  gap: 12px;
+  justify-content: space-around;
+  align-items: center;
+  margin-top: 15px;
+}
+.result-links .plain {
+  justify-content: center;
+  flex: 1;
+  position: relative;
+}
+.result-links .plain + .plain::before {
+  content: '';
+  position: absolute;
+  height: 16px;
+  left: -7px;
+  width: 1px;
+  background: #cee1f6;
+}
+.dialog[data-page='result'] .dialog-inner {
+  padding-bottom: 20px;
+}
+
+/* 大平板和短窗口。 */
+@media (min-width: 881px) and (max-height: 800px) {
+  .app {
+    padding-top: 22px;
+    padding-bottom: 26px;
+    --side: clamp(405px, min(46.2vw, calc(var(--vh) - 179px)), 580px);
+  }
+  .stage {
+    padding: 28px 0 42px;
+  }
+}
+@media (min-width: 881px) and (max-height: 665px) {
+  .app {
+    padding-top: 14px;
+    padding-bottom: 18px;
+    --side: clamp(350px, min(46.2vw, calc(var(--vh) - 128px)), 537px);
+  }
+  .stage {
+    padding: 19px 0 24px;
+  }
+  .coach {
+    height: calc(var(--dash) * 0.27);
+  }
+  .coach-art {
+    width: 41%;
+    left: 4%;
+  }
+  .speech {
+    width: 50%;
+    bottom: 20%;
+  }
+  .panel {
+    padding: 19px 22px;
+  }
+  .actions {
+    margin-top: 17px;
+  }
+  .actions .btn {
+    height: 47px;
+  }
+  .meta {
+    padding-bottom: 13px;
+  }
+  .readouts {
+    padding-top: 13px;
+  }
+  .progress {
+    margin-top: 12px;
+  }
+}
+@media (max-width: 1020px) {
+  .app {
+    padding-left: 4vw;
+    padding-right: 4vw;
+    --space: 4.6vw;
+  }
+  .plane {
+    width: 8.4vw;
+    bottom: 5%;
+  }
+  .sky-stars {
+    right: 0.8%;
+    bottom: 12%;
+    width: 6.2vw;
+  }
+}
+/* 手机竖屏和窄窗口。上方信息，中央方格，下方操作。 */
+@media (max-width: 880px) and (orientation: portrait),
+  (orientation: portrait) and (min-height: 1150px),
+  (max-width: 559px) {
+  .app {
+    --pad: clamp(10px, 4vw, 22px);
+    --side: min(
+      calc(100vw - 2 * var(--pad)),
+      max(292px, calc(var(--vh) - 386px - var(--safe-top) - var(--safe-bottom))),
+      535px
+    );
+    --dash: var(--side);
+    --space: 18px;
+    padding: calc(20px + var(--safe-top)) var(--pad) calc(24px + var(--safe-bottom));
+  }
+  .topbar {
+    width: min(100%, 620px);
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 22px;
+  }
+  .brand > svg {
+    width: 35px;
+    height: 35px;
+  }
+  .topbar nav {
+    gap: 9px;
+  }
+  .nav-link {
+    height: 40px;
+    gap: 5px;
+    font-size: 14px;
+    padding: 0 12px;
+  }
+  .full {
+    padding: 0;
+    width: 40px;
+  }
+  .nav-link .icon {
+    font-size: 15px;
+  }
+  .sky-left {
+    top: 23%;
+    width: 28%;
+    left: -10%;
+  }
+  .sky-right {
+    top: 16%;
+    width: 23%;
+    right: -10%;
+  }
+  .plane,
+  .sky-stars {
+    display: none;
+  }
+  .clouds {
+    height: 20vh;
+    width: 160%;
+    left: -32%;
+  }
+  .stage {
+    display: grid;
+    grid-template-columns: minmax(0, var(--side));
+    row-gap: var(--space);
+    padding: 18px 0 20px;
+    margin: auto;
+    align-content: center;
+  }
+  .dashboard {
+    display: contents;
+  }
+  .coach {
+    position: absolute;
+    top: 10px;
+    right: 0;
+    left: auto;
+    width: 54%;
+    height: 85px;
+  }
+  .coach-art {
+    width: min(45%, 98px);
+    right: 0;
+    left: auto;
+    bottom: 0;
+    z-index: 1;
+  }
+  .speech {
+    width: auto;
+    right: min(43%, 94px);
+    height: 34px;
+    bottom: 23%;
+    border-radius: 13px 13px 4px 13px;
+    padding: 0 clamp(6px, calc(var(--side) * 0.02), 10px);
+    font-size: clamp(12px, calc(var(--side) * 0.036), 14px);
+    box-shadow: 0 2px 0 #c9e0f7;
+  }
+  .speech::before {
+    display: none;
+  }
+  .speech b {
+    margin: 0 0.16em;
+  }
+  .panel {
+    background: transparent;
+    padding: 0;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: 100%;
+    grid-row: 1;
+    border-radius: 0;
+  }
+  .meta {
+    height: 72px;
+    padding: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+    gap: 6px;
+  }
+  .heading {
+    gap: clamp(5px, calc(var(--side) * 0.02), 10px);
+  }
+  .heading h2 {
+    font-size: clamp(18px, calc(var(--side) * 0.064), 25px);
+  }
+  .size-badge {
+    padding: 4px 7px;
+    font-size: clamp(12px, calc(var(--side) * 0.038), 15px);
+    border-radius: 8px;
+    background: #d6eaff;
+  }
+  .rule {
+    font-size: clamp(13px, calc(var(--side) * 0.041), 16px);
+    margin: 0;
+    line-height: 1.3;
+  }
+  .readouts,
+  .progress {
+    background: white;
+    padding: 14px 20px 0;
+    border-radius: 20px 20px 0 0;
+  }
+  .readouts {
+    justify-content: space-between;
+  }
+  .target,
+  .time {
+    width: auto;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-left: 0;
+  }
+  .time {
+    flex: none;
+  }
+  .target::after {
+    display: none;
+  }
+  .caption {
+    font-size: 14px;
+    gap: 4px;
+  }
+  .target > strong,
+  .digits,
+  .digits.long {
+    font-size: clamp(24px, 6.7vw, 30px);
+    height: auto;
+    line-height: 1.12;
+  }
+  .target > strong {
+    font-size: clamp(29px, 8vw, 34px);
+  }
+  .digits.long {
+    font-size: clamp(19px, 5.4vw, 25px);
+  }
+  .progress {
+    padding: 9px 20px 15px;
+    border-radius: 0 0 20px 20px;
+    margin: 0;
+    box-shadow: 0 4px 0 #c3ddf5;
+    gap: 13px;
+  }
+  .track {
+    height: 8px;
+  }
+  .count {
+    font-size: 15px;
+    gap: 5px;
+  }
+  .actions {
+    grid-row: 3;
+    width: 100%;
+    margin-top: 4px;
+  }
+  .actions .btn {
+    height: 53px;
+    border-radius: 16px;
+    font-size: 17px;
+    flex: 1;
+  }
+  .play-area {
+    grid-row: 2;
+  }
+}
+@media (orientation: portrait) and (min-height: 1150px) and (min-width: 740px) {
+  .app {
+    --side: min(77vw, calc(var(--vh) - 545px), 750px);
+    --space: 25px;
+  }
+  .topbar {
+    width: min(100%, 940px);
+  }
+  .brand h1 {
+    font-size: 27px;
+  }
+  .brand > svg {
+    width: 42px;
+    height: 42px;
+  }
+  .nav-link {
+    height: 46px;
+    font-size: 16px;
+    padding: 0 18px;
+  }
+  .full {
+    width: 46px;
+  }
+  .meta {
+    height: 99px;
+  }
+  .heading h2 {
+    font-size: 32px;
+  }
+  .size-badge {
+    font-size: 19px;
+  }
+  .rule {
+    font-size: 18px;
+  }
+  .coach {
+    height: 114px;
+  }
+  .coach-art {
+    width: 142px;
+  }
+  .speech {
+    right: 151px;
+    bottom: 28%;
+    height: 49px;
+    font-size: 18px;
+    padding: 0 15px;
+  }
+  .readouts {
+    padding: 19px 25px 0;
+  }
+  .target,
+  .time {
+    gap: 14px;
+  }
+  .caption {
+    font-size: 18px;
+  }
+  .digits {
+    font-size: 34px;
+  }
+  .target > strong {
+    font-size: 40px;
+  }
+  .progress {
+    padding: 12px 25px 23px;
+  }
+  .track {
+    height: 10px;
+  }
+  .count {
+    font-size: 18px;
+  }
+  .actions .btn {
+    height: 60px;
+    font-size: 20px;
+  }
+}
+@media (max-width: 530px) {
+  .wide,
+  .topbar .full {
+    display: none;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand h1 {
+    font-size: 20px;
+  }
+  .brand > svg {
+    width: 31px;
+    height: 31px;
+  }
+  .topbar nav {
+    gap: 8px;
+  }
+  .nav-link {
+    font-size: 14px;
+    padding: 0 11px;
+    height: 37px;
+  }
+  .nav-link .icon {
+    font-size: 14px;
+  }
+  .stage {
+    padding: 18px 0 20px;
+  }
+  .coach {
+    top: 10px;
+  }
+  .dialog-inner {
+    padding: 22px 20px 25px;
+  }
+  .dialog-header {
+    margin-bottom: 16px;
+  }
+  .dialog h2 {
+    font-size: 21px;
+  }
+  .levels {
+    grid-template-columns: 46px repeat(3, minmax(0, 1fr));
+    gap: 10px 8px;
+  }
+  .level {
+    height: 48px;
+    font-size: 15px;
+  }
+  .level .icon {
+    width: 11px;
+    height: 11px;
+    right: 0;
+    top: 0;
+  }
+  .dialog {
+    border-radius: 23px;
+  }
+  .grid-label {
+    font-size: 13px;
+  }
+  .row-label {
+    font-size: 15px;
+  }
+  .help-footer .wide {
+    display: none;
+  }
+}
+@media (max-width: 410px) and (orientation: portrait) {
+  .app {
+    --pad: 3.6vw;
+  }
+  .readouts {
+    padding: 12px 15px 0;
+  }
+  .progress {
+    padding: 7px 15px 13px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+}
+@media (max-width: 366px) {
+  .topbar nav {
+    gap: 7px;
+  }
+  .nav-link {
+    height: 35px;
+    font-size: 13px;
+    padding: 0 9px;
+    gap: 4px;
+  }
+  .nav-link .icon {
+    font-size: 13px;
+  }
+  .brand h1 {
+    font-size: 18px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand > svg {
+    width: 28px;
+    height: 28px;
+  }
+  .speech {
+    font-size: 12px;
+    padding: 0 6px;
+    right: 36%;
+    height: 30px;
+  }
+  .coach-art {
+    width: 39%;
+  }
+  .size-badge {
+    padding: 3px 5px;
+  }
+  .target,
+  .time {
+    gap: 6px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+  .caption .icon {
+    display: none;
+  }
+  .target > strong {
+    font-size: 26px;
+  }
+  .digits {
+    font-size: 23px;
+  }
+  .dialog-inner {
+    padding: 20px 15px;
+  }
+  .levels {
+    grid-template-columns: 40px repeat(3, minmax(0, 1fr));
+    gap: 9px 6px;
+  }
+  .level {
+    height: 43px;
+    font-size: 14px;
+  }
+  .level .icon {
+    width: 10px;
+    height: 10px;
+  }
+  .record-value {
+    font-size: 19px;
+  }
+  .dialog .btn {
+    font-size: 15px;
+  }
+  .dialog h2 {
+    font-size: 20px;
+  }
+  .record-foot {
+    gap: 5px;
+  }
+}
+@media (max-width: 880px) and (orientation: portrait) and (max-height: 767px),
+  (max-width: 559px) and (max-height: 767px) {
+  .app {
+    --side: min(
+      calc(100vw - 2 * var(--pad)),
+      max(282px, calc(var(--vh) - 293px - var(--safe-top) - var(--safe-bottom)))
+    );
+    --space: 13px;
+    padding-top: calc(12px + var(--safe-top));
+    padding-bottom: calc(13px + var(--safe-bottom));
+  }
+  .stage {
+    padding: 10px 0;
+  }
+  .meta {
+    height: 60px;
+    gap: 3px;
+  }
+  .coach {
+    top: 0;
+    height: 75px;
+  }
+  .coach-art {
+    width: min(40%, 81px);
+  }
+  .speech {
+    right: min(38%, 77px);
+    bottom: 17%;
+  }
+  .readouts {
+    padding-top: 9px;
+  }
+  .target > strong {
+    font-size: 26px;
+  }
+  .digits {
+    font-size: 23px;
+  }
+  .progress {
+    padding-top: 5px;
+    padding-bottom: 10px;
+    box-shadow: 0 3px 0 #c3ddf5;
+  }
+  .count {
+    font-size: 14px;
+  }
+  .actions {
+    margin-top: 4px;
+  }
+  .actions .btn {
+    height: 46px;
+    font-size: 16px;
+  }
+}
+@media (orientation: portrait) and (max-height: 613px), (max-width: 559px) and (max-height: 613px) {
+  .app {
+    --space: 11px;
+    --side: min(
+      calc(100vw - 2 * var(--pad)),
+      max(276px, calc(var(--vh) - 266px - var(--safe-top) - var(--safe-bottom)))
+    );
+    padding-top: calc(9px + var(--safe-top));
+    padding-bottom: calc(9px + var(--safe-bottom));
+  }
+  .stage {
+    padding: 7px 0;
+  }
+  .actions .btn {
+    height: 42px;
+  }
+  .coach {
+    height: 68px;
+  }
+  .coach-art {
+    width: 36%;
+  }
+  .speech {
+    right: 34%;
+    font-size: 12px;
+    height: 28px;
+  }
+  .meta {
+    height: 57px;
+  }
+  .progress {
+    padding-bottom: 8px;
+  }
+}
+@media (orientation: portrait) and (max-height: 549px), (max-width: 559px) and (max-height: 549px) {
+  .app {
+    --side: min(
+      calc(100vw - 2 * var(--pad)),
+      max(266px, calc(var(--vh) - 207px - var(--safe-top) - var(--safe-bottom)))
+    );
+  }
+  .coach {
+    display: none;
+  }
+  .meta {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    height: 35px;
+  }
+  .heading h2 {
+    font-size: 18px;
+  }
+  .size-badge {
+    display: none;
+  }
+  .rule {
+    font-size: 13px;
+  }
+  .readouts {
+    padding: 8px 12px;
+    border-radius: 14px;
+    box-shadow: 0 3px 0 #c3ddf5;
+  }
+  .progress,
+  .caption .icon {
+    display: none;
+  }
+  .topbar .nav-link {
+    height: 31px;
+  }
+  .digits {
+    font-size: 20px;
+  }
+  .target > strong {
+    font-size: 22px;
+  }
+  .actions {
+    margin-top: 2px;
+  }
+  .actions .btn {
+    height: 38px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+}
+@media (min-width: 560px) and (max-width: 880px) and (orientation: landscape) {
+  .app {
+    padding: calc(12px + var(--safe-top)) max(3vw, env(safe-area-inset-right)) calc(14px + var(--safe-bottom))
+      max(3vw, env(safe-area-inset-left));
+    --side: clamp(248px, min(49vw, calc(var(--vh) - 96px), calc(100vw - 10vw - var(--dash))), 455px);
+    --space: 4vw;
+    --dash: clamp(238px, 35vw, 294px);
+  }
+  .stage {
+    padding: 12px 0 18px;
+  }
+  .brand h1 {
+    font-size: 20px;
+  }
+  .brand > svg {
+    width: 30px;
+    height: 30px;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .nav-link {
+    height: 34px;
+    font-size: 14px;
+    padding: 0 12px;
+    gap: 6px;
+  }
+  .nav-link.full {
+    width: 34px;
+    padding: 0;
+  }
+  .topbar nav {
+    gap: 10px;
+  }
+  .coach {
+    height: calc(var(--dash) * 0.25);
+  }
+  .coach-art {
+    width: 39%;
+    left: 4%;
+  }
+  .speech {
+    width: 53%;
+    height: 37px;
+    font-size: 14px;
+    bottom: 22%;
+  }
+  .panel {
+    padding: 15px 19px 16px;
+    border-radius: 22px;
+  }
+  .meta {
+    padding-bottom: 12px;
+  }
+  .heading {
+    gap: 10px;
+  }
+  .heading h2 {
+    font-size: 24px;
+  }
+  .rule {
+    font-size: 15px;
+    margin-top: 5px;
+  }
+  .size-badge {
+    font-size: 15px;
+    padding: 4px 9px;
+  }
+  .readouts {
+    padding-top: 10px;
+  }
+  .caption {
+    font-size: 13px;
+    gap: 4px;
+  }
+  .progress {
+    margin-top: 10px;
+    gap: 10px;
+  }
+  .count {
+    font-size: 14px;
+  }
+  .actions {
+    margin-top: 17px;
+    gap: 10px;
+  }
+  .actions .btn {
+    height: 44px;
+    font-size: 15px;
+    border-radius: 13px;
+  }
+  .sky-stars,
+  .plane {
+    display: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) and (min-width: 530px) {
+  .app {
+    --side: clamp(239px, min(52vw, calc(var(--vh) - 34px - var(--safe-top) - var(--safe-bottom))), 460px);
+    --dash: clamp(235px, 34vw, 315px);
+    --space: 4vw;
+    --pad: max(3vw, env(safe-area-inset-left), env(safe-area-inset-right));
+    padding: calc(9px + var(--safe-top)) var(--pad) calc(14px + var(--safe-bottom));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+  }
+  .stage {
+    margin: 0;
+    display: flex;
+    position: relative;
+    align-items: center;
+    gap: var(--space);
+    padding: 0;
+    width: fit-content;
+  }
+  .dashboard {
+    display: flex;
+    flex-direction: column;
+    width: var(--dash);
+    padding-top: 48px;
+    position: static;
+  }
+  .topbar {
+    position: absolute;
+    top: calc(50% - 133px);
+    left: calc((100% - var(--side) - var(--dash) - var(--space)) / 2);
+    width: var(--dash);
+    gap: 6px;
+  }
+  .brand h1 {
+    font-size: 17px;
+  }
+  .brand > svg {
+    width: 25px;
+    height: 25px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .nav-link {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+  }
+  .topbar nav {
+    gap: 7px;
+  }
+  .topbar .full,
+  .nav-link span,
+  .coach,
+  .sky-stars,
+  .plane {
+    display: none;
+  }
+  .panel {
+    background: #fff;
+    border-radius: 18px;
+    display: block;
+    box-shadow: 0 4px 0 #c3ddf5;
+    padding: 12px 17px;
+  }
+  .meta {
+    height: auto;
+    display: block;
+    border-bottom: 1px dashed #d6e6f7;
+    padding-bottom: 8px;
+  }
+  .heading h2 {
+    font-size: 21px;
+  }
+  .rule {
+    font-size: 14px;
+    line-height: 1.3;
+    margin-top: 5px;
+  }
+  .caption {
+    font-size: 13px;
+  }
+  .readouts {
+    padding: 8px 0 0;
+    justify-content: normal;
+    border-radius: 0;
+  }
+  .target,
+  .time {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1px;
+  }
+  .target {
+    width: 38%;
+  }
+  .time {
+    padding-left: 6%;
+  }
+  .target::after {
+    display: block;
+  }
+  .digits,
+  .target > strong {
+    font-size: 24px;
+    line-height: 1.15;
+    height: auto;
+  }
+  .digits.long {
+    font-size: 20px;
+    line-height: 1.4;
+    height: auto;
+  }
+  .progress {
+    margin: 8px 0 0;
+    padding: 0;
+    box-shadow: none;
+    gap: 10px;
+  }
+  .count {
+    font-size: 14px;
+  }
+  .track {
+    height: 7px;
+  }
+  .actions {
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .actions .btn {
+    font-size: 14px;
+    height: 39px;
+    gap: 5px;
+    border-radius: 12px;
+  }
+  .actions .btn .icon {
+    font-size: 13px;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) and (min-width: 530px) and (max-width: 560px) {
+  .app {
+    --side: clamp(206px, min(48vw, calc(var(--vh) - 34px)), 265px);
+    --space: 14px;
+    --dash: 205px;
+  }
+  .actions .btn .icon {
+    display: none;
+  }
+  .actions .btn {
+    font-size: 14px;
+  }
+  .panel {
+    padding: 12px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .target > strong,
+  .digits {
+    font-size: 22px;
+  }
+  .digits.long {
+    font-size: 17px;
+  }
+  .caption .icon {
+    display: none;
+  }
+}
+/* 极矮的分屏窗口仍保留当前关卡、下一个数字和计时。 */
+@media (max-width: 529px) and (max-height: 469px) {
+  .app {
+    --side: min(
+      calc(100vw - 16px),
+      max(233px, calc(var(--vh) - 88px - var(--safe-top) - var(--safe-bottom)))
+    );
+    padding: calc(3px + var(--safe-top)) 8px calc(8px + var(--safe-bottom));
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+  }
+  .topbar,
+  .stage {
+    width: min(100%, max(300px, var(--side)));
+    margin: 0;
+  }
+  .brand h1 {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .brand > svg {
+    width: 25px;
+    height: 25px;
+  }
+  .topbar .nav-link {
+    height: 29px;
+    width: 32px;
+    padding: 0;
+  }
+  .nav-link span {
+    display: none;
+  }
+  .stage {
+    padding: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 80px;
+    gap: 6px;
+    align-content: center;
+  }
+  .panel {
+    display: contents;
+  }
+  .meta {
+    position: absolute;
+    left: 34px;
+    top: -34px;
+    height: 30px;
+    gap: 10px;
+  }
+  .meta h2 {
+    font-size: 16px;
+  }
+  .meta .rule {
+    font-size: 12px;
+  }
+  .readouts {
+    height: 32px;
+    padding: 4px 10px;
+    grid-row: 1;
+    grid-column: 1;
+    box-shadow: 0 2px 0 #c3ddf5;
+    border-radius: 10px;
+  }
+  .caption {
+    font-size: 12px;
+  }
+  .target,
+  .time {
+    gap: 4px;
+  }
+  .target > strong,
+  .digits {
+    font-size: 18px;
+  }
+  .digits.long {
+    font-size: 16px;
+  }
+  .actions {
+    grid-row: 1;
+    grid-column: 2;
+    margin: 0;
+    gap: 6px;
+  }
+  .actions .btn {
+    height: 30px;
+    padding: 0 8px;
+    gap: 0;
+    border-radius: 10px;
+  }
+  .actions .btn span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+  .play-area {
+    grid-row: 2;
+    grid-column: 1/-1;
+    justify-self: center;
+  }
+}
+@media (max-height: 545px) {
+  .dialog {
+    max-height: calc(var(--vh) - 21px - var(--safe-top) - var(--safe-bottom));
+    border-radius: 18px;
+  }
+  .dialog-inner {
+    padding: 15px 21px 19px;
+  }
+  .dialog-header {
+    margin-bottom: 10px;
+  }
+  .dialog h2 {
+    font-size: 19px;
+  }
+  .close {
+    width: 31px;
+    height: 31px;
+  }
+  .dialog[data-page='choose'] {
+    width: min(480px, calc(100vw - 22px));
+  }
+  .levels {
+    gap: 8px 10px;
+  }
+  .level {
+    height: clamp(32px, 10vh, 45px);
+    font-size: 14px;
+    border-radius: 10px;
+  }
+  .levels + .note {
+    margin-top: 12px;
+  }
+  .subtitle {
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .record-list {
+    min-height: 108px;
+  }
+  .record-foot {
+    margin-top: 9px;
+  }
+  .dialog .btn {
+    height: 42px;
+  }
+  .win-icon {
+    width: 46px;
+    height: 46px;
+    margin: 4px auto 13px;
+    box-shadow:
+      0 3px 0 #1e55c9,
+      0 0 0 5px #edf5ff;
+  }
+  .win-icon .icon {
+    font-size: 24px;
+  }
+  .result-block {
+    padding: 10px;
+    margin-top: 11px;
+  }
+  .result-time {
+    font-size: 32px;
+  }
+  .recommend {
+    margin-top: 9px;
+  }
+  .result-links {
+    margin-top: 7px;
+  }
+  .dialog[data-page='result'] .dialog-inner {
+    padding-bottom: 12px;
+  }
+}
+@media (max-height: 410px) {
+  .dialog[data-page='choose'] .dialog-inner {
+    padding: 10px 15px 14px;
+  }
+  .dialog[data-page='choose'] .dialog-header {
+    margin-bottom: 6px;
+  }
+  .dialog[data-page='choose'] .subtitle {
+    display: none;
+  }
+  .levels + .note {
+    position: absolute;
+    top: 6px;
+    right: 65px;
+    margin-top: 7px;
+  }
+  .levels {
+    gap: 7px 8px;
+  }
+  .dialog[data-page='result'] .win-icon {
+    display: none;
+  }
+  .dialog[data-page='result'] .dialog-inner {
+    padding: 10px 18px;
+  }
+  .result-links {
+    margin-top: 8px;
+  }
+  .dialog .btn {
+    height: 38px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+  }
+  .tile.miss {
+    background: #ffe2df;
+    color: #b73535;
+  }
+  .tile.hit {
+    background: #dcedff;
+  }
+}
+@media (forced-colors: active) {
+  button {
+    outline: 1px solid ButtonText;
+  }
+  .level.chosen {
+    outline-width: 3px;
+  }
+  .board[data-mode='0'] .done > span {
+    visibility: hidden;
+  }
+  .track {
+    outline: 1px solid CanvasText;
+  }
+}
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" width="0" height="0">
+  <defs>
+    <symbol id="i-history" viewBox="0 0 24 24">
+      <path d="M3.7 8.2A9.2 9.2 0 1 1 3.5 15M3 3.4V9h5.6M12 7.2v5l3.3 2"/>
+    </symbol>
+    <symbol id="i-help" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5"/><path d="M9 9a3 3 0 1 1 4.4 2.6c-1 .5-1.4.8-1.4 2M12 17h.01"/>
+    </symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24">
+      <path d="M8.2 3.5H5.5a2 2 0 0 0-2 2v2.7m17 0V5.5a2 2 0 0 0-2-2h-2.7m-12.3 12.3v2.7a2 2 0 0 0 2 2h2.7m7.6 0h2.7a2 2 0 0 0 2-2v-2.7"/>
+    </symbol>
+    <symbol id="i-shrink" viewBox="0 0 24 24">
+      <path d="M3.5 8h3A1.5 1.5 0 0 0 8 6.5v-3m8 0v3A1.5 1.5 0 0 0 17.5 8h3M3.5 16h3A1.5 1.5 0 0 1 8 17.5v3m8 0v-3a1.5 1.5 0 0 1 1.5-1.5h3"/>
+    </symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/>
+      <rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/>
+    </symbol>
+    <symbol id="i-stopwatch" viewBox="0 0 24 24">
+      <circle cx="12" cy="14" r="7.8"/><path d="M9.5 2.4h5M12 2.4V6m5.7 2.3 1.9-1.9M12 14l2.8-3.7"/>
+    </symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.2"/><path d="M12 6.6V12l3.2 2.1"/>
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.6"/>
+      <path d="M12 2v3m0 14v3M2 12h3m14 0h3"/>
+    </symbol>
+    <symbol id="i-shuffle" viewBox="0 0 24 24">
+      <path d="M3 6h2c5.5 0 7 12 12.5 12H21m-3.5-3.5L21 18l-3.5 3.5M3 18h2c2 0 3.4-1.7 4.7-3.6m4.6-5.2c1-1.5 2.1-3.2 4.1-3.2H21m-3.5-3.5L21 6l-3.5 3.5"/>
+    </symbol>
+    <symbol id="i-again" viewBox="0 0 24 24">
+      <path d="M3.8 8A9 9 0 1 1 3.6 15M3 3v6h6"/>
+    </symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24">
+      <path stroke-width="4.5" d="M7.6 5.7v12.6M16.4 5.7v12.6"/>
+    </symbol>
+    <symbol id="i-play" viewBox="0 0 24 24">
+      <path d="M6.8 4.8a1.3 1.3 0 0 1 2-1.1l11 7.2a1.3 1.3 0 0 1 0 2.2l-11 7.2a1.3 1.3 0 0 1-2-1.1z" fill="currentColor"/>
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11m0-11-11 11"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7" stroke-width="2.7"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24">
+      <path d="M3.5 6h17m-11.6 0V3h6.2v3m-9.6 0 .8 13A2 2 0 0 0 8.4 21h7.2a2 2 0 0 0 2.1-2l.8-13M10 10v7m4-7v7"/>
+    </symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24">
+      <path d="M8.5 14V5a1.6 1.6 0 0 1 3.2 0l.1 6.3m0 .3v-1a1.55 1.55 0 0 1 3.1.1v1.2m0-.4a1.54 1.54 0 1 1 3.08 0v1.4c0-1.9 3-1.9 3 .2V16c0 3.3-2.25 5.2-5.6 5.2H13a7 7 0 0 1-5.25-2.6l-4.3-5.3c-1.2-1.7.85-3.2 2.4-2L8.5 14"/>
+    </symbol>
+  </defs>
+</svg>
+  <div class="sky" aria-hidden="true">
+  <svg class="sky-cloud sky-left" viewBox="0 0 236 86" fill="white">
+    <path d="M4 76c1-15 15-29 38-26C46 11 104-8 128 37c24-21 59-4 60 21 29-5 41 7 44 18H4Z"/>
+  </svg>
+  <svg class="sky-cloud sky-right" viewBox="0 0 236 86" fill="white">
+    <path d="M2 79c2-18 24-20 42-18 5-26 30-35 51-19 16-58 102-44 102 9 19-2 34 10 36 28Z"/>
+  </svg>
+  <svg viewBox="0 0 1440 285" preserveAspectRatio="none" class="clouds" fill="none">
+    <path d="M0 12c59 0 101 38 107 85 47-29 117-12 140 42 37-18 90 4 104 30 99-58 180-23 208 22 64-25 139-20 178 4 76-72 179-55 221-11 40-30 111-39 156-5 30-43 91-62 142-37 19-42 58-62 100-54 8-38 49-60 84-61v258H0Z" fill="white" opacity=".49"/>
+    <path d="M0 100c38-11 104 3 127 64 34-11 87-6 113 41 52-27 110-9 132 21 48-15 99-2 134 19 72-39 154-26 192 6 46-28 98-28 138-5 42-39 109-55 182-23 41-46 122-55 165-20 17-37 69-59 123-40 16-47 64-88 134-77v199H0Z" fill="white" opacity=".83"/>
+  </svg>
+  <svg viewBox="0 0 215 165" class="plane" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-8 152c61-49 118 3 121-40 3-35-46-32-41 4 6 42 68 20 90-43" stroke="#86BAEB" stroke-width="2.6" stroke-dasharray="7 9"/>
+    <g transform="translate(124 6) rotate(-8 38 35)">
+      <path d="m4 23 73-16-38 61-6-27Z" fill="#FAFDFF" stroke="#8FBFF4" stroke-width="2.5"/>
+      <path d="M33 41 77 7 27 34l-8 18Z" fill="#83B9FC" stroke="#8ABBF5" stroke-width="2.5"/>
+      <path d="m19 52 4-21 54-24-47 31Z" fill="#BBDFFF" stroke="#8ABBF5" stroke-width="2.5"/>
+    </g>
+  </svg>
+  <svg viewBox="0 0 125 120" class="sky-stars" fill="none" stroke-width="3.3" stroke-linecap="round">
+    <path d="M38 50v19m-9.5-9.5h19" stroke="#86BEFD"/>
+    <path d="M93 11q.7 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15Z" fill="#FFCD57" stroke="#FFCD57"/>
+    <circle cx="91" cy="99" r="4.8" stroke="#A7CFFF"/>
+  </svg>
+</div>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect width="19" height="19" x="2" y="5" rx="5.5" fill="#3278F7"/>
+  <rect width="19" height="19" x="2" y="27" rx="5.5" fill="#255AD7"/>
+  <rect width="19" height="19" x="24" y="27" rx="5.5" fill="#499BFF"/>
+  <rect width="19" height="19" x="26" y="2" rx="5.5" fill="#FFBC30" transform="rotate(12 35.5 11.5)"/>
+</svg><h1>舒尔特方格</h1></div>
+      <nav aria-label="游戏工具">
+        <button class="nav-link" type="button" data-action="history" aria-label="用时记录">
+          <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
+          <span><span class="wide">用时</span>记录</span>
+        </button>
+        <button class="nav-link" type="button" data-action="help" aria-label="玩法说明">
+          <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+          <span>玩法<span class="wide">说明</span></span>
+        </button>
+        <button class="nav-link full" id="full" type="button" data-action="fullscreen" title="全屏" aria-label="全屏" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main class="stage" id="stage" data-state="ready">
+      <section class="dashboard" aria-label="当前练习">
+        <div class="coach">
+          <svg class="coach-art" viewBox="0 0 246 182" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="gold" x1=".4" y1="0" x2=".62" y2="1">
+      <stop stop-color="#FFF18A"/><stop offset=".52" stop-color="#FFDB4C"/><stop offset="1" stop-color="#FFBE24"/>
+    </linearGradient>
+    <linearGradient id="band" x1=".2" y1="0" x2=".72" y2="1">
+      <stop stop-color="#69BDFF"/><stop offset=".32" stop-color="#3D91FF"/><stop offset="1" stop-color="#2461DC"/>
+    </linearGradient>
+    <linearGradient id="watch" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#91DBFF"/><stop offset=".52" stop-color="#549FFF"/><stop offset="1" stop-color="#276CEE"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#243858" stroke-width="4">
+    <!-- 发带的两条飘带 -->
+    <path d="M55 78C32 75 27 55 9 67c5-18 27-27 50-4l7 10Z" fill="url(#band)"/>
+    <path d="M53 72C42 68 32 89 12 84c8 17 31 17 49-2Z" fill="#438AF7"/>
+    <path d="M49 71c-8-4-12-7-17-7.5M49 81q-8 6-14 7" stroke="#2359BA" stroke-width="2.7"/>
+    <!-- 金色的小翅膀 -->
+    <path d="M74 126c-13 0-24-6-34-16-6-6-12-3-10 6-9-5-13 0-8 10-10 2-3 15 5 20 16 10 32 8 54-3Z" fill="url(#gold)"/>
+    <path d="M37 138c10 6 20 4 30 0" stroke="#F9AC25" stroke-width="4"/>
+    <!-- 头顶和羽毛 -->
+    <path d="M54 95C48 64 58 40 83 29 81 18 72 13 68 12c9-5 23-4 32 6 2-6 8-11 16-11-4 5-5 11-2 14 36-1 62 18 69 49l-6 26Z" fill="url(#gold)"/>
+    <path d="M70 50q8-11 21-14m29-5q13 0 24 6" stroke="#FFF9BD" stroke-width="5"/>
+    <path d="M54 82C42 106 48 127 62 139c-8 7-13 17-14 29l131 1c0-12-5-24-12-33 18-12 23-37 13-69Z" fill="url(#gold)"/>
+    <path d="M57 102q-5 29 30 39c-11 7-19 16-21 28h-15q1-18 13-31-16-14-12-36Z" fill="#FFA723" opacity=".55" stroke="none"/>
+    <path d="M86 168c11-28 48-32 68 0" fill="#FFF4B3" stroke="none"/>
+    <!-- 蓝色发带 -->
+    <path d="M49 66c25-20 77-26 125-15 7 2 10 4 11 10l1 12c0 4-3 6-7 5-44-7-96 1-125 14-5 2-8-1-9-5l-1-10c-.5-5 .5-8 5-11Z" fill="url(#band)"/>
+    <path d="M53 71q14-9 38-13m10-1.8 5-.7M161 54q10 1 16 3" stroke="#A5DDFF" stroke-width="3"/>
+    <path d="M131 52.5 118 65l8-1-3 10.5 16-15-9 1.3 4.5-8.7Z" fill="#FFF" stroke="none"/>
+    <!-- 眼睛与笑脸 -->
+    <g class="bird-eyes" stroke="none" fill="#1A3155">
+      <ellipse cx="92" cy="105" rx="7.5" ry="10"/><ellipse cx="155" cy="99.3" rx="7.3" ry="9.7"/>
+      <circle cx="94" cy="101" r="2.4" fill="#FFF"/><circle cx="157" cy="95.5" r="2.4" fill="#FFF"/>
+    </g>
+    <g fill="#FF9173" stroke="none">
+      <ellipse cx="76" cy="120" rx="11.5" ry="6.2" transform="rotate(-7 76 120)"/>
+      <ellipse cx="169" cy="111" rx="10.2" ry="5.6" transform="rotate(-9 169 111)"/>
+    </g>
+    <path d="M112 114q4 16 14 15 11-.7 12-18Z" fill="#F07D34" stroke-width="3.5"/>
+    <path d="M110 113c3-4 9-8 13-8s12 2 16 6c2.5 3-1 6-11 7-13 1-21-2-18-5Z" stroke-width="3.5" fill="#FF9B35"/>
+    <!-- 秒表 -->
+    <g transform="rotate(15 186 140)">
+      <path d="M180 108V94h12v14m12 3 8-8 8 8-9 8" fill="#448CFA"/>
+      <rect x="176" y="90" width="20" height="10" rx="3" fill="#80BFFF" stroke-width="3.4"/>
+      <rect x="210" y="102" width="13" height="8" rx="2" transform="rotate(44 216 106)" fill="#B3DCFF" stroke-width="3"/>
+      <circle cx="186" cy="139" r="34" fill="url(#watch)"/>
+      <circle cx="186" cy="139" r="26" fill="white" stroke-width="3.3"/>
+      <path d="M186 118v3m0 36v3m-21-21h3m36 0h3" stroke-width="3"/>
+      <path d="M186 139v-12m0 12 10 6" stroke-width="4"/>
+      <circle cx="186" cy="139" r="3.7" stroke="none" fill="#FF7747"/>
+    </g>
+    <!-- 扶在卡片上的爪子 -->
+    <path d="M56 161c5-13 27-16 38-6 6 6 3 13-3 16-1 6-10 8-15 5-7 4-16 1-18-5-4-1-5-6-2-10Z" fill="url(#gold)"/>
+    <path d="m73 171 2.5 4m12.5-8 2.4 3" stroke-width="3"/>
+    <path d="M210 144c13-8 21-6 20 2 7 1 8 9 1 14-7 8-22 11-29 5-6-6-1-16 8-21Z" fill="url(#gold)" stroke-width="3.8"/>
+    <path d="m224 150 5-4" stroke-width="3"/>
+    <g stroke="#EDA62C" stroke-width="4.2">
+      <path d="m197 35 7-13m4 26 15-5"/>
+    </g>
+  </g>
+</svg>
+          <div class="speech" id="tip">点击 <b>1</b> 开始计时</div>
+        </div>
+        <div class="panel">
+          <div class="meta">
+            <div class="heading">
+              <h2>第 <span id="level">1</span> 关</h2>
+              <span class="size-badge" id="size">3 × 3</span>
+            </div>
+            <p class="rule">按顺序点击 <strong>1</strong> 到 <strong id="last">9</strong></p>
+          </div>
+          <div class="readouts">
+            <div class="target">
+              <span class="caption"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>下一个</span>
+              <strong id="next">1</strong>
+            </div>
+            <div class="time">
+              <span class="caption"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg>用时</span>
+              <span class="digits" id="digits" role="timer" aria-label="当前用时"><span id="minute">00:00</span><span id="fraction">.00</span></span>
+            </div>
+          </div>
+          <div class="progress">
+            <div class="track" id="track" role="progressbar" aria-label="本关进度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><div id="bar"></div></div>
+            <span class="count"><b id="hits">0</b><span class="slash">/</span><span id="total">9</span></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="main-button" type="button" class="btn primary" data-action="choose"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>选择关卡</span></button>
+          <button id="other-button" type="button" class="btn" data-action="shuffle"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>换一盘</span></button>
+        </div>
+      </section>
+      <section class="play-area" aria-label="游戏区">
+        <div class="board" id="board" role="group" aria-label="3 乘 3 数字方格" aria-describedby="how"></div>
+        <div id="cover" class="cover" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+          <span>已暂停</span>
+          <button type="button" data-action="resume" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>继续游戏</button>
+        </div>
+      </section>
+      <span id="how" class="sr">按从小到大的顺序点击数字。按方向键可以在方格内移动，按回车或空格确认。</span>
+      <span id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></span>
+    </main>
+  </div>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title" aria-modal="true">
+    <div class="dialog-inner" id="dialog-inner"></div>
+  </dialog>
+  <noscript>请允许浏览器运行 JavaScript 后再打开舒尔特方格。</noscript>
+  <script>
+/* 规则、计时、记录校验。此文件不访问 DOM，可直接在 Node 中测试。 */
+const Schulte = (() => {
+  'use strict';
+
+  const modes = [
+    { label: '淡出', detail: '点过的数字会淡出' },
+    { label: '变淡', detail: '点过的数字会略微变淡' },
+    { label: '不变', detail: '点过的数字保持原样' },
+  ];
+  const levels = Array.from({ length: 15 }, (_, index) => {
+    const size = 3 + Math.floor(index / 3);
+    const mode = index % 3;
+    return Object.freeze({
+      id: index + 1,
+      size,
+      count: size * size,
+      mode,
+      label: modes[mode].label,
+      detail: modes[mode].detail,
+    });
+  });
+
+  function getLevel(id) {
+    if (!Number.isInteger(id) || !levels[id - 1]) throw new RangeError('关卡编号须在 1–15 以内');
+    return levels[id - 1];
+  }
+
+  function deal(count, previous = [], random = Math.random) {
+    const values = Array.from({ length: count }, (_, i) => i + 1);
+    for (let i = count - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [values[i], values[j]] = [values[j], values[i]];
+    }
+    // 避免整盘恰好有序或与上一盘完全相同（包括确定性的测试随机源）。
+    const repeats = () => count === previous.length && values.every((n, i) => n === previous[i]);
+    const ordered = () => values.every((n, i) => n === i + 1);
+    if (ordered() || repeats()) values.push(values.shift());
+    if (ordered() || repeats()) values.push(values.shift());
+    return values;
+  }
+
+  const pad = (value) => String(value).padStart(2, '0');
+  function format(ms) {
+    const ticks = Math.floor(Math.max(0, ms) / 10);
+    return pad(Math.floor(ticks / 6000)) + ':' + pad(Math.floor(ticks / 100) % 60) + '.' + pad(ticks % 100);
+  }
+
+  class Round {
+    constructor(id, previous = [], now = () => performance.now(), random = Math.random) {
+      this.level = getLevel(id);
+      this.values = deal(this.level.count, previous, random);
+      this.state = 'ready';
+      this.hits = 0;
+      this.time = 0;
+      this.since = 0;
+      this.now = now;
+    }
+
+    get next() {
+      return this.hits === this.level.count ? null : this.hits + 1;
+    }
+
+    elapsed() {
+      return this.time + (this.state === 'running' ? Math.max(0, this.now() - this.since) : 0);
+    }
+
+    hit(number) {
+      if (this.state !== 'ready' && this.state !== 'running') return 'ignored';
+      if (number !== this.next) return 'miss';
+      if (this.state === 'ready') {
+        this.since = this.now();
+        this.state = 'running';
+      }
+      this.hits++;
+      if (this.hits === this.level.count) {
+        this.time = Math.floor(this.elapsed());
+        this.state = 'finished';
+        return 'finished';
+      }
+      return 'hit';
+    }
+
+    pause() {
+      if (this.state !== 'running') return false;
+      this.time = this.elapsed();
+      this.state = 'paused';
+      return true;
+    }
+
+    resume() {
+      if (this.state !== 'paused') return false;
+      this.since = this.now();
+      this.state = 'running';
+      return true;
+    }
+  }
+
+  // 记录只保存完成日期、关卡和毫秒数。忽略损坏数据，不把它写入页面。
+  function validRecord(value) {
+    return (
+      Array.isArray(value) &&
+      value.length === 3 &&
+      Number.isSafeInteger(value[0]) &&
+      value[0] > 0 &&
+      value[0] < 8640000000000000 &&
+      Number.isInteger(value[1]) &&
+      value[1] >= 1 &&
+      value[1] <= levels.length &&
+      Number.isSafeInteger(value[2]) &&
+      value[2] >= 0
+    );
+  }
+
+  return Object.freeze({ modes, levels, getLevel, deal, format, Round, validRecord });
+})();
+if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
+/* 界面层无外部请求，既可以由静态服务器提供，也能从本地文件打开。 */
+(() => {
+  'use strict';
+  const { Round, levels, modes, getLevel, validRecord, format } = Schulte;
+  const $ = (id) => document.getElementById(id);
+  const stage = $('stage');
+  const board = $('board');
+  const cover = $('cover');
+  const modal = $('dialog');
+  const content = $('dialog-inner');
+  const other = $('other-button');
+  const full = $('full');
+  const sessionRecords = [];
+  const prefix = 'schulte.round.v1.';
+  const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  const button = (action, label, classes, symbol) =>
+    '<button type="button" class="' +
+    classes +
+    '" data-action="' +
+    action +
+    '">' +
+    (symbol ? icon(symbol) : '') +
+    label +
+    '</button>';
+  let round;
+  let frame = 0;
+  let messageTimeout = 0;
+  let page = '';
+  let filter = 0;
+  let shown = 0;
+  let records = [];
+  let autoResume = false;
+  let originalFocus = null;
+  let persisted = true;
+  let canStore = true;
+  let pendingLevel = null;
+  let previousPage = '';
+  let boardIndex = 0;
+  let lastTime = '';
+
+  // 各局使用独立键，多标签页同时完成时不会互相覆盖。写入失败则退回当前页面的内存。
+  function addRecord() {
+    const record = [Date.now(), round.level.id, round.time];
+    try {
+      const key = prefix + record[0] + '.' + Math.random().toString(36).slice(2);
+      localStorage.setItem(key, JSON.stringify(record));
+      return true;
+    } catch {
+      sessionRecords.push(record);
+      return false;
+    }
+  }
+
+  function readRecords() {
+    const result = sessionRecords.slice();
+    canStore = true;
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (!key || !key.startsWith(prefix)) continue;
+        try {
+          const record = JSON.parse(localStorage.getItem(key));
+          if (validRecord(record)) result.push(record);
+        } catch {
+          /* 忽略不完整记录。 */
+        }
+      }
+    } catch {
+      canStore = false;
+    }
+    return result.sort((a, b) => b[0] - a[0]);
+  }
+
+  function clearRecords() {
+    try {
+      // 删除时存储项的遍历顺序可能变化，先收集键名，不影响同源的其他内容。
+      const keys = Object.keys(localStorage).filter((key) => key.startsWith(prefix));
+      for (const key of keys) localStorage.removeItem(key);
+    } catch {
+      if (canStore) return false;
+    }
+    sessionRecords.length = 0;
+    return true;
+  }
+
+  function tell(message) {
+    $('announce').textContent = message;
+  }
+
+  function updateTip() {
+    clearTimeout(messageTimeout);
+    const tip = $('tip');
+    if (round.state === 'ready') tip.innerHTML = '点击 <b>1</b> 开始计时';
+    else if (round.state === 'paused') tip.textContent = '计时已暂停';
+    else if (round.state === 'finished') tip.textContent = '本关完成！';
+    else tip.textContent = ['点过后淡出', '点过后略微变淡', '点过后保持原样'][round.level.mode];
+  }
+
+  function updateTime() {
+    const time = format(round.elapsed());
+    if (lastTime === time) return;
+    if (time.slice(0, -3) !== lastTime.slice(0, -3)) {
+      $('minute').textContent = time.slice(0, -3);
+      $('digits').classList.toggle('long', time.length > 8);
+    }
+    $('fraction').textContent = time.slice(-3);
+    lastTime = time;
+  }
+
+  function tick() {
+    updateTime();
+    if (round.state === 'running') frame = requestAnimationFrame(tick);
+  }
+
+  function control(node, action, symbol, label) {
+    if (node.dataset.action === action && node.textContent.trim() === label) return;
+    node.dataset.action = action;
+    node.querySelector('use').setAttribute('href', '#i-' + symbol);
+    node.querySelector('span').textContent = label;
+  }
+
+  function updateStatus() {
+    cancelAnimationFrame(frame);
+    tick();
+    updateTip();
+    stage.dataset.state = round.state;
+    cover.hidden = round.state !== 'paused';
+    board.setAttribute('aria-hidden', String(!cover.hidden));
+    if (round.state === 'ready') control(other, 'shuffle', 'shuffle', '换一盘');
+    if (round.state === 'running') control(other, 'pause', 'pause', '暂停');
+    if (round.state === 'paused') control(other, 'restart', 'again', '重新开始');
+    if (round.state === 'finished') control(other, 'again', 'again', '再来一次');
+  }
+
+  function updateProgress() {
+    $('hits').textContent = round.hits;
+    $('next').textContent = round.next === null ? '✓' : round.next;
+    $('track').setAttribute('aria-valuenow', round.hits);
+    $('bar').style.width = (round.hits * 100) / round.level.count + '%';
+  }
+
+  function startLevel(id, focus = false) {
+    const previous = round ? round.values : [];
+    round = new Round(id, previous);
+    const { size, count, mode, detail } = round.level;
+    boardIndex = 0;
+    $('level').textContent = id;
+    $('size').textContent = size + ' × ' + size;
+    $('last').textContent = count;
+    $('total').textContent = count;
+    $('track').setAttribute('aria-valuemax', count);
+    board.parentElement.dataset.size = size;
+    board.dataset.mode = mode;
+    board.setAttribute('aria-label', size + ' 乘 ' + size + ' 数字方格');
+    board.style.setProperty('--n', size);
+    const grid = document.createDocumentFragment();
+    round.values.forEach((n, index) => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'tile';
+      tile.dataset.number = String(n);
+      tile.tabIndex = index === 0 ? 0 : -1;
+      const span = document.createElement('span');
+      span.textContent = n;
+      tile.appendChild(span);
+      grid.appendChild(tile);
+    });
+    board.classList.remove('dealt');
+    board.replaceChildren(grid);
+    updateStatus();
+    updateProgress();
+    tell('第 ' + id + ' 关。' + detail + '。请依次点击 1 到 ' + count + '。');
+    if (previous.length) {
+      void board.offsetWidth;
+      board.classList.add('dealt');
+    }
+    if (focus) board.firstElementChild.focus({ preventScroll: true });
+  }
+
+  function activateCell(index, focus = true) {
+    board.children[boardIndex].tabIndex = -1;
+    boardIndex = index;
+    const tile = board.children[index];
+    tile.tabIndex = 0;
+    if (focus) tile.focus({ preventScroll: true });
+  }
+
+  function pulse(tile, effect) {
+    clearTimeout(tile.pulseTimeout);
+    tile.classList.remove('hit', 'miss');
+    void tile.offsetWidth;
+    tile.classList.add(effect);
+    tile.pulseTimeout = setTimeout(() => tile.classList.remove(effect), effect === 'miss' ? 305 : 235);
+  }
+
+  function press(tile) {
+    const n = Number(tile.dataset.number);
+    if (round.level.mode === 0 && n <= round.hits) return;
+    const outcome = round.hit(n);
+    if (outcome === 'ignored') return;
+    activateCell(Array.prototype.indexOf.call(board.children, tile), false);
+    if (outcome === 'miss') {
+      pulse(tile, 'miss');
+      clearTimeout(messageTimeout);
+      $('tip').innerHTML = '请先点击 <b>' + round.next + '</b>';
+      tell('请先点击 ' + round.next);
+      messageTimeout = setTimeout(updateTip, 950);
+      return;
+    }
+    if (round.hits === 1 || outcome === 'finished') updateStatus();
+    else updateTip();
+    pulse(tile, 'hit');
+    if (round.level.mode !== 2) {
+      tile.classList.add('done');
+      tile.setAttribute('aria-label', round.level.mode === 0 ? '已完成' : n + '，已完成');
+    }
+    updateProgress();
+    if (outcome === 'finished') {
+      persisted = addRecord();
+      showResult();
+    } else {
+      tell('下一个数字 ' + round.next);
+    }
+  }
+
+  function pause(focus = false) {
+    if (!round.pause()) return;
+    updateStatus();
+    if (focus) cover.querySelector('button').focus({ preventScroll: true });
+    tell('计时已暂停。');
+  }
+
+  function resume(focus = false) {
+    if (!round.resume()) return;
+    updateStatus();
+    if (focus) activateCell(boardIndex);
+    tell('继续游戏。下一个数字 ' + round.next + '。');
+  }
+
+  function openPage(name, title, body, closeAction = 'close') {
+    const fresh = !page;
+    if (fresh) {
+      originalFocus = document.activeElement;
+      autoResume = round.state === 'running';
+      if (autoResume) pause();
+    }
+    modal.dataset.page = page = name;
+    const close = closeAction
+      ? '<button type="button" class="close" aria-label="关闭" data-action="' +
+        closeAction +
+        '">' +
+        icon('close') +
+        '</button>'
+      : '';
+    const header = title
+      ? '<div class="dialog-header"><h2 id="dialog-title">' + title + '</h2>' + close + '</div>'
+      : '';
+    content.innerHTML = header + body;
+    if (fresh) {
+      document.body.classList.add('modal');
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else {
+        modal.setAttribute('open', '');
+        document.body.classList.add('modal-fallback');
+        document.querySelector('.app').setAttribute('inert', '');
+      }
+    }
+    modal.scrollTop = 0;
+    const focus = content.querySelector('[data-initial]') || content.querySelector('button');
+    if (focus) focus.focus({ preventScroll: true });
+  }
+
+  function closePage(restart = false) {
+    if (!page) return;
+    page = '';
+    if (typeof modal.close === 'function') modal.close();
+    else modal.removeAttribute('open');
+    document.body.classList.remove('modal', 'modal-fallback');
+    document.querySelector('.app').removeAttribute('inert');
+    if (!restart) {
+      if (autoResume && !document.hidden) resume();
+      if (originalFocus && originalFocus.isConnected && originalFocus !== document.body) {
+        originalFocus.focus({ preventScroll: true });
+      }
+    }
+    autoResume = false;
+    pendingLevel = null;
+    originalFocus = null;
+  }
+
+  function dismiss() {
+    if (page === 'clear') return showHistory();
+    if (page === 'switch') return showLevels();
+    if (page === 'choose' && previousPage === 'result') return showResult();
+    if (page === 'result') return;
+    closePage();
+  }
+
+  function begin(id, focus = false) {
+    closePage(true);
+    startLevel(id, focus);
+  }
+
+  function showLevels() {
+    if (page !== 'switch' && page !== 'choose') previousPage = page;
+    const completed = new Set(readRecords().map((item) => item[1]));
+    let grid = '<div class="levels"><span class="grid-label">方格</span>';
+    for (const { label } of modes) grid += '<span class="grid-label">' + label + '</span>';
+    for (const { id, size, mode, detail } of levels) {
+      if (mode === 0) grid += '<span class="row-label">' + size + '×' + size + '</span>';
+      const current = id === round.level.id;
+      const done = completed.has(id);
+      const label = '第 ' + id + ' 关，' + size + ' 乘 ' + size + '，' + detail + (done ? '，已完成' : '');
+      grid +=
+        '<button class="level' +
+        (current ? ' chosen' : '') +
+        '" type="button" data-action="select" data-id="' +
+        id +
+        '" aria-label="' +
+        label +
+        '" ' +
+        (current ? 'aria-current="true" data-initial' : '') +
+        '>' +
+        '第 ' +
+        id +
+        ' 关' +
+        (done ? icon('check') : '') +
+        '</button>';
+    }
+    grid += '</div>';
+    const note = completed.size
+      ? '<p class="note">' + icon('check') + '已完成 ' + completed.size + ' / 15 关</p>'
+      : '';
+    openPage(
+      'choose',
+      '选择关卡',
+      '<p class="subtitle">自由选择任意一关。每行从左到右，点过的数字会淡出、略微变淡或保持原样。</p>' +
+        grid +
+        note,
+      'dismiss'
+    );
+  }
+
+  function selectLevel(id, keyboard) {
+    if (round.state === 'paused') {
+      if (round.level.id === id) return closePage();
+      pendingLevel = id;
+      return openPage(
+        'switch',
+        '切换到第 ' + id + ' 关？',
+        '<p class="prompt">当前这盘还没完成，切换后不会记录本次用时。</p>' +
+          '<div class="duo">' +
+          button('dismiss', '返回选关', 'btn') +
+          button('confirm-level', '切换关卡', 'btn primary') +
+          '</div>',
+        'dismiss'
+      );
+    }
+    begin(id, keyboard);
+  }
+
+  function showHelp() {
+    const line = (symbol, title, text, example = '') =>
+      '<li class="help-line">' +
+      icon(symbol) +
+      '<div><h3>' +
+      title +
+      '</h3><p>' +
+      text +
+      '</p>' +
+      example +
+      '</div></li>';
+    openPage(
+      'help',
+      '玩法说明',
+      '<ol class="help-list">' +
+        line('hand', '从 1 开始', '点击 1 开始计时，再从小到大依次点完所有数字。点错不扣时间，继续找就好。') +
+        line(
+          'grid',
+          '15 关，提示逐渐减少',
+          '方格从 3×3 增至 7×7，每个尺寸有 3 关。点过的数字依次有三种显示方式。',
+          '<div class="modes" role="group" aria-label="点过的数字示例"><span><i aria-hidden="true">1</i>淡出</span><span><i aria-hidden="true">1</i>略微变淡</span><span><i aria-hidden="true">1</i>保持原样</span></div>'
+        ) +
+        line(
+          'stopwatch',
+          '不限时，点完就过关',
+          '完成后自动记录用时。暂停或切到后台时，计时停止。回来后点「继续游戏」。'
+        ) +
+        '</ol><p class="note help-footer">记录只保存在当前浏览器里。<span class="wide">也可用方向键移动，回车或空格确认，按 P 暂停或继续。</span></p>' +
+        button('close', '知道了', 'btn primary dialog-action')
+    );
+  }
+
+  function when(timestamp) {
+    const date = new Date(timestamp);
+    const pair = (n) => String(n).padStart(2, '0');
+    return (
+      date.getFullYear() +
+      '-' +
+      pair(date.getMonth() + 1) +
+      '-' +
+      pair(date.getDate()) +
+      ' ' +
+      pair(date.getHours()) +
+      ':' +
+      pair(date.getMinutes()) +
+      ':' +
+      pair(date.getSeconds())
+    );
+  }
+
+  function appendRecords() {
+    const root = $('record-list');
+    const load = root.querySelector('.load');
+    if (load) load.remove();
+    const end = Math.min(shown + 30, records.length);
+    let rows = '';
+    for (; shown < end; shown++) {
+      const [date, id, ms] = records[shown];
+      const { size } = getLevel(id);
+      rows +=
+        '<div class="record-row"><div><div class="record-title">第 ' +
+        id +
+        ' 关' +
+        '<span>' +
+        size +
+        ' × ' +
+        size +
+        '</span></div><time datetime="' +
+        new Date(date).toISOString() +
+        '">' +
+        when(date) +
+        '</time></div><span class="record-value">' +
+        format(ms) +
+        '</span></div>';
+    }
+    if (end < records.length) rows += button('more', '加载更多', 'plain load', 'down');
+    root.insertAdjacentHTML('beforeend', rows);
+  }
+
+  function listHistory() {
+    const all = readRecords();
+    records = filter === 0 ? all : all.filter((item) => item[1] === filter);
+    shown = 0;
+    $('record-total').textContent = '共 ' + records.length + ' 次';
+    $('clear-records').hidden = all.length === 0;
+    const root = $('record-list');
+    root.textContent = '';
+    root.scrollTop = 0;
+    if (records.length === 0) {
+      root.innerHTML =
+        '<div class="empty">' +
+        icon('history') +
+        '<b>' +
+        (filter ? '本关还没有记录' : '还没有用时记录') +
+        '</b><span class="note">完成一局后，就可以在这里查看用时。</span></div>';
+    } else appendRecords();
+    const temporary = !canStore || sessionRecords.length;
+    $('storage-note').classList.toggle('warn', Boolean(temporary));
+    $('storage-note').textContent = temporary ? '部分记录只在本次打开时有效' : '仅保存在当前浏览器';
+  }
+
+  function showHistory() {
+    let options = '<option value="0">全部关卡</option>';
+    for (const { id, size } of levels) {
+      options +=
+        '<option value="' +
+        id +
+        '"' +
+        (id === filter ? ' selected' : '') +
+        '>第 ' +
+        id +
+        ' 关 · ' +
+        size +
+        '×' +
+        size +
+        '</option>';
+    }
+    openPage(
+      'history',
+      '用时记录',
+      '<div class="record-head"><label><select aria-label="按关卡筛选" id="record-filter">' +
+        options +
+        '</select>' +
+        icon('down') +
+        '</label><span id="record-total"></span></div>' +
+        '<div class="record-list" id="record-list" role="region" aria-label="完成记录，按时间倒序排列" tabindex="0"></div>' +
+        '<div class="record-foot"><p class="note" id="storage-note"></p><button id="clear-records" class="plain delete" data-action="clear" type="button">' +
+        icon('trash') +
+        '清空全部</button></div>'
+    );
+    listHistory();
+    $('record-filter').addEventListener('change', (event) => {
+      filter = Number(event.target.value);
+      listHistory();
+    });
+  }
+
+  function showResult() {
+    const { id, size } = round.level;
+    const next = levels[id];
+    const advice = next
+      ? '第 ' + next.id + ' 关 · ' + next.size + '×' + next.size + ' · ' + next.detail
+      : '已完成第 15 关，可以自由选择其他关卡练习。';
+    const note = persisted ? '用时已保存至本机' : '浏览器无法保存，本次用时仅在此页有效';
+    const action = next
+      ? button('next', '下一关' + icon('arrow'), 'btn primary dialog-action')
+      : button('choose', '选择关卡', 'btn primary dialog-action', 'grid');
+    const links =
+      button('again', '再来一次', 'plain', 'again') +
+      (next
+        ? button('choose', '选择关卡', 'plain', 'grid')
+        : button('first', '回到第 1 关', 'plain', 'arrow'));
+    openPage(
+      'result',
+      '',
+      '<div class="win-icon">' +
+        icon('check') +
+        '</div>' +
+        '<h2 id="dialog-title">第 ' +
+        id +
+        ' 关完成！</h2>' +
+        '<div class="result-block"><p class="subtitle-label">' +
+        size +
+        ' × ' +
+        size +
+        ' · 本次用时</p>' +
+        '<div class="result-time">' +
+        format(round.time) +
+        '</div><p class="note' +
+        (persisted ? '' : ' warn') +
+        '">' +
+        note +
+        '</p></div>' +
+        '<p class="recommend">' +
+        advice +
+        '</p>' +
+        action +
+        '<div class="result-links">' +
+        links +
+        '</div>'
+    );
+  }
+
+  function showConfirm(kind) {
+    const clear = kind === 'clear';
+    const text = clear
+      ? '将删除当前浏览器中所有关卡的用时记录和完成标记，删除后无法恢复。'
+      : '本次进度将丢失，重新排列后从数字 1 开始。';
+    const yes = clear
+      ? button('confirm-clear', '全部清空', 'btn danger')
+      : button('confirm-restart', '重新开始', 'btn primary');
+    openPage(
+      kind,
+      clear ? '清空全部用时记录？' : '重新开始本关？',
+      '<p class="prompt">' +
+        text +
+        '</p><div class="duo">' +
+        button('dismiss', '取消', 'btn') +
+        yes +
+        '</div>',
+      'dismiss'
+    );
+  }
+
+  function reflectFull() {
+    const active = !!document.fullscreenElement;
+    full.title = active ? '退出全屏' : '全屏';
+    full.setAttribute('aria-label', full.title);
+    full.querySelector('use').setAttribute('href', active ? '#i-shrink' : '#i-expand');
+  }
+
+  async function toggleFull() {
+    try {
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    } catch {
+      full.hidden = true;
+      tell('当前窗口不支持全屏。');
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const node = e.target.closest('button');
+    if (!node || (page && !modal.contains(node))) return;
+    const keyboard = e.detail === 0;
+    if (node.classList.contains('tile')) return press(node);
+    switch (node.dataset.action) {
+      case 'help':
+        return showHelp();
+      case 'history':
+        filter = 0;
+        return showHistory();
+      case 'more':
+        return appendRecords();
+      case 'fullscreen':
+        return toggleFull();
+      case 'shuffle':
+        return startLevel(round.level.id, keyboard);
+      case 'choose':
+        return showLevels();
+      case 'select':
+        return selectLevel(Number(node.dataset.id), keyboard);
+      case 'confirm-level':
+        return begin(pendingLevel, keyboard);
+      case 'again':
+        return begin(round.level.id, keyboard);
+      case 'restart':
+        return showConfirm('restart');
+      case 'confirm-restart':
+        return begin(round.level.id, keyboard);
+      case 'pause':
+        return pause(true);
+      case 'resume':
+        return resume(keyboard);
+      case 'next':
+        return begin(round.level.id + 1, keyboard);
+      case 'first':
+        return begin(1, keyboard);
+      case 'clear':
+        return showConfirm('clear');
+      case 'confirm-clear': {
+        const success = clearRecords();
+        filter = 0;
+        showHistory();
+        if (!success) $('storage-note').textContent = '无法删除部分记录，请检查浏览器权限。';
+        return;
+      }
+      case 'close':
+        return closePage();
+      case 'dismiss':
+        return dismiss();
+    }
+  });
+
+  let startedOutside = false;
+  modal.addEventListener('pointerdown', (event) => {
+    startedOutside = event.target === modal;
+  });
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal && startedOutside) dismiss();
+    startedOutside = false;
+  });
+  modal.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    dismiss();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.altKey || e.metaKey || e.isComposing) return;
+    if (page) {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        dismiss();
+      }
+      return;
+    }
+    if (e.code === 'KeyP' || (e.key === 'Escape' && !document.fullscreenElement)) {
+      if (e.repeat) return;
+      if (round.state === 'running') pause(true);
+      else if (round.state === 'paused') resume(true);
+      return;
+    }
+    if (round.state === 'paused' || round.state === 'finished') return;
+    if (!board.contains(e.target) && e.target !== document.body) return;
+    const { size, count } = round.level;
+    let pos = boardIndex;
+    switch (e.key) {
+      case 'ArrowLeft':
+        if (pos % size) pos--;
+        break;
+      case 'ArrowRight':
+        if (pos % size < size - 1) pos++;
+        break;
+      case 'ArrowUp':
+        if (pos >= size) pos -= size;
+        break;
+      case 'ArrowDown':
+        if (pos < count - size) pos += size;
+        break;
+      case 'Home':
+        pos = 0;
+        break;
+      case 'End':
+        pos = count - 1;
+        break;
+      default:
+        return;
+    }
+    e.preventDefault();
+    activateCell(pos);
+  });
+  function background() {
+    autoResume = false;
+    if (round.state === 'running') pause();
+  }
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) background();
+  });
+  window.addEventListener('pagehide', background);
+  window.addEventListener('storage', () => {
+    if (page === 'history') listHistory();
+  });
+  document.addEventListener('fullscreenchange', reflectFull);
+  full.hidden = !(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+  startLevel(1);
+})();
+  </script>
+</body>
+</html>

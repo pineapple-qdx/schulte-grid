@@ -1,0 +1,25 @@
+<div class="sky" aria-hidden="true">
+  <svg class="sky-cloud sky-left" viewBox="0 0 236 86" fill="white">
+    <path d="M4 76c1-15 15-29 38-26C46 11 104-8 128 37c24-21 59-4 60 21 29-5 41 7 44 18H4Z"/>
+  </svg>
+  <svg class="sky-cloud sky-right" viewBox="0 0 236 86" fill="white">
+    <path d="M2 79c2-18 24-20 42-18 5-26 30-35 51-19 16-58 102-44 102 9 19-2 34 10 36 28Z"/>
+  </svg>
+  <svg viewBox="0 0 1440 285" preserveAspectRatio="none" class="clouds" fill="none">
+    <path d="M0 12c59 0 101 38 107 85 47-29 117-12 140 42 37-18 90 4 104 30 99-58 180-23 208 22 64-25 139-20 178 4 76-72 179-55 221-11 40-30 111-39 156-5 30-43 91-62 142-37 19-42 58-62 100-54 8-38 49-60 84-61v258H0Z" fill="white" opacity=".49"/>
+    <path d="M0 100c38-11 104 3 127 64 34-11 87-6 113 41 52-27 110-9 132 21 48-15 99-2 134 19 72-39 154-26 192 6 46-28 98-28 138-5 42-39 109-55 182-23 41-46 122-55 165-20 17-37 69-59 123-40 16-47 64-88 134-77v199H0Z" fill="white" opacity=".83"/>
+  </svg>
+  <svg viewBox="0 0 215 165" class="plane" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-8 152c61-49 118 3 121-40 3-35-46-32-41 4 6 42 68 20 90-43" stroke="#86BAEB" stroke-width="2.6" stroke-dasharray="7 9"/>
+    <g transform="translate(124 6) rotate(-8 38 35)">
+      <path d="m4 23 73-16-38 61-6-27Z" fill="#FAFDFF" stroke="#8FBFF4" stroke-width="2.5"/>
+      <path d="M33 41 77 7 27 34l-8 18Z" fill="#83B9FC" stroke="#8ABBF5" stroke-width="2.5"/>
+      <path d="m19 52 4-21 54-24-47 31Z" fill="#BBDFFF" stroke="#8ABBF5" stroke-width="2.5"/>
+    </g>
+  </svg>
+  <svg viewBox="0 0 125 120" class="sky-stars" fill="none" stroke-width="3.3" stroke-linecap="round">
+    <path d="M38 50v19m-9.5-9.5h19" stroke="#86BEFD"/>
+    <path d="M93 11q.7 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15Z" fill="#FFCD57" stroke="#FFCD57"/>
+    <circle cx="91" cy="99" r="4.8" stroke="#A7CFFF"/>
+  </svg>
+</div>

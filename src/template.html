@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#EAF6FF">
+  <meta name="description" content="舒尔特表格游戏。15 个关卡，从 3×3 到 7×7。不限时，可自由选关，每次完成的用时只保存在当前浏览器。">
+  <meta name="referrer" content="no-referrer">
+  <title>舒尔特方格</title>
+  <link rel="icon" href="__ICON_URL__" type="image/svg+xml">
+  <style>
+<!-- style.css -->
+  </style>
+</head>
+<body>
+  <!-- icons.svg -->
+  <!-- sky.svg -->
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><!-- logo.svg --><h1>舒尔特方格</h1></div>
+      <nav aria-label="游戏工具">
+        <button class="nav-link" type="button" data-action="history" aria-label="用时记录">
+          <svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>
+          <span><span class="wide">用时</span>记录</span>
+        </button>
+        <button class="nav-link" type="button" data-action="help" aria-label="玩法说明">
+          <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
+          <span>玩法<span class="wide">说明</span></span>
+        </button>
+        <button class="nav-link full" id="full" type="button" data-action="fullscreen" title="全屏" aria-label="全屏" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
+        </button>
+      </nav>
+    </header>
+    <main class="stage" id="stage" data-state="ready">
+      <section class="dashboard" aria-label="当前练习">
+        <div class="coach">
+          <!-- bird.svg -->
+          <div class="speech" id="tip">点击 <b>1</b> 开始计时</div>
+        </div>
+        <div class="panel">
+          <div class="meta">
+            <div class="heading">
+              <h2>第 <span id="level">1</span> 关</h2>
+              <span class="size-badge" id="size">3 × 3</span>
+            </div>
+            <p class="rule">按顺序点击 <strong>1</strong> 到 <strong id="last">9</strong></p>
+          </div>
+          <div class="readouts">
+            <div class="target">
+              <span class="caption"><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>下一个</span>
+              <strong id="next">1</strong>
+            </div>
+            <div class="time">
+              <span class="caption"><svg class="icon" aria-hidden="true"><use href="#i-stopwatch"/></svg>用时</span>
+              <span class="digits" id="digits" role="timer" aria-label="当前用时"><span id="minute">00:00</span><span id="fraction">.00</span></span>
+            </div>
+          </div>
+          <div class="progress">
+            <div class="track" id="track" role="progressbar" aria-label="本关进度" aria-valuemin="0" aria-valuemax="9" aria-valuenow="0"><div id="bar"></div></div>
+            <span class="count"><b id="hits">0</b><span class="slash">/</span><span id="total">9</span></span>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="main-button" type="button" class="btn primary" data-action="choose"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg><span>选择关卡</span></button>
+          <button id="other-button" type="button" class="btn" data-action="shuffle"><svg class="icon" aria-hidden="true"><use href="#i-shuffle"/></svg><span>换一盘</span></button>
+        </div>
+      </section>
+      <section class="play-area" aria-label="游戏区">
+        <div class="board" id="board" role="group" aria-label="3 乘 3 数字方格" aria-describedby="how"></div>
+        <div id="cover" class="cover" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
+          <span>已暂停</span>
+          <button type="button" data-action="resume" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>继续游戏</button>
+        </div>
+      </section>
+      <span id="how" class="sr">按从小到大的顺序点击数字。按方向键可以在方格内移动，按回车或空格确认。</span>
+      <span id="announce" class="sr" role="status" aria-live="polite" aria-atomic="true"></span>
+    </main>
+  </div>
+  <dialog class="dialog" id="dialog" aria-labelledby="dialog-title" aria-modal="true">
+    <div class="dialog-inner" id="dialog-inner"></div>
+  </dialog>
+  <noscript>请允许浏览器运行 JavaScript 后再打开舒尔特方格。</noscript>
+  <script>
+<!-- core.js -->
+<!-- ui.js -->
+  </script>
+</body>
+</html>

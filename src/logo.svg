@@ -1,0 +1,6 @@
+<svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect width="19" height="19" x="2" y="5" rx="5.5" fill="#3278F7"/>
+  <rect width="19" height="19" x="2" y="27" rx="5.5" fill="#255AD7"/>
+  <rect width="19" height="19" x="24" y="27" rx="5.5" fill="#499BFF"/>
+  <rect width="19" height="19" x="26" y="2" rx="5.5" fill="#FFBC30" transform="rotate(12 35.5 11.5)"/>
+</svg>
