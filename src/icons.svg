@@ -1,5 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" width="0" height="0">
   <defs>
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <path d="M12 1.7v20.6M3.1 6.85l17.8 10.3M3.1 17.15l17.8-10.3M9.3 3.6 12 6.3l2.7-2.7m-5.4 16.8 2.7-2.7 2.7 2.7M3.4 10l3.7-1 .9-3.7M16 18.7l.9-3.7 3.7-1m0-4-3.7-1-.9-3.7M8 18.7 7.1 15l-3.7-1" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="crystal" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="frost-branch" d="M32 2v60M25 8l7 6 7-6M22 16l10 7.5L42 16M25 56l7-6 7 6M22 48l10-7.5L42 48"/>
+        <use href="#frost-branch" transform="rotate(60 32 32)"/><use href="#frost-branch" transform="rotate(120 32 32)"/>
+        <path d="m32 23.5 7.4 4.25v8.5L32 40.5l-7.4-4.25v-8.5Z"/>
+      </g>
+    </symbol>
     <symbol id="i-history" viewBox="0 0 24 24">
       <path d="M3.7 8.2A9.2 9.2 0 1 1 3.5 15M3 3.4V9h5.6M12 7.2v5l3.3 2"/>
     </symbol>

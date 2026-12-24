@@ -2,7 +2,16 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const read = (name) => readFile(new URL('./src/' + name, import.meta.url), 'utf8');
-const sources = ['style.css', 'icons.svg', 'sky.svg', 'bird.svg', 'core.js', 'ui.js'];
+const sources = [
+  'style.css',
+  'winter.css',
+  'icons.svg',
+  'sky.svg',
+  'bird.svg',
+  'frost.svg',
+  'core.js',
+  'ui.js',
+];
 let page = await read('template.html');
 for (const file of sources) {
   const slot = '<!-- ' + file + ' -->';

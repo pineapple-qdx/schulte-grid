@@ -3,31 +3,40 @@
     <linearGradient id="gold" x1=".4" y1="0" x2=".62" y2="1">
       <stop stop-color="#FFF18A"/><stop offset=".52" stop-color="#FFDB4C"/><stop offset="1" stop-color="#FFBE24"/>
     </linearGradient>
-    <linearGradient id="band" x1=".2" y1="0" x2=".72" y2="1">
-      <stop stop-color="#69BDFF"/><stop offset=".32" stop-color="#3D91FF"/><stop offset="1" stop-color="#2461DC"/>
+    <linearGradient id="wool" x1="0" y1=".15" x2=".7" y2="1">
+      <stop stop-color="#FF996B"/><stop offset=".44" stop-color="#FF6251"/><stop offset="1" stop-color="#DB3C46"/>
+    </linearGradient>
+    <linearGradient id="fleece" x1=".3" y1="0" x2=".46" y2="1">
+      <stop stop-color="#FFF"/><stop offset=".55" stop-color="#FFF9F0"/><stop offset="1" stop-color="#CEE8F6"/>
     </linearGradient>
     <linearGradient id="watch" x1="0" y1="0" x2=".8" y2="1">
       <stop stop-color="#91DBFF"/><stop offset=".52" stop-color="#549FFF"/><stop offset="1" stop-color="#276CEE"/>
     </linearGradient>
   </defs>
-  <g stroke-linecap="round" stroke-linejoin="round" stroke="#243858" stroke-width="4">
-    <!-- 发带的两条飘带 -->
-    <path d="M55 78C32 75 27 55 9 67c5-18 27-27 50-4l7 10Z" fill="url(#band)"/>
-    <path d="M53 72C42 68 32 89 12 84c8 17 31 17 49-2Z" fill="#438AF7"/>
-    <path d="M49 71c-8-4-12-7-17-7.5M49 81q-8 6-14 7" stroke="#2359BA" stroke-width="2.7"/>
-    <!-- 金色的小翅膀 -->
-    <path d="M74 126c-13 0-24-6-34-16-6-6-12-3-10 6-9-5-13 0-8 10-10 2-3 15 5 20 16 10 32 8 54-3Z" fill="url(#gold)"/>
-    <path d="M37 138c10 6 20 4 30 0" stroke="#F9AC25" stroke-width="4"/>
-    <!-- 头顶和羽毛 -->
-    <path d="M54 95C48 64 58 40 83 29 81 18 72 13 68 12c9-5 23-4 32 6 2-6 8-11 16-11-4 5-5 11-2 14 36-1 62 18 69 49l-6 26Z" fill="url(#gold)"/>
-    <path d="M70 50q8-11 21-14m29-5q13 0 24 6" stroke="#FFF9BD" stroke-width="5"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#193B58" stroke-width="4">
+    <!-- 风吹起的围巾和流苏 -->
+    <path d="M66 137C34 137 36 98 4 100l3 26c21 0 16 32 57 31Z" fill="url(#wool)"/>
+    <path d="M16 103l3 25m5-20 3 25" stroke="#FFF1C8" stroke-width="4.2"/>
+    <path d="m3 103-6 1m7 9-7 1m8 8-6 1" stroke-width="3"/>
+    <path d="M62 149C35 140 27 156 8 146l-4 17c21 14 43-7 62 2Z" fill="#F15148"/>
+    <path d="m19 151-4 15m11-15-3 14" stroke="#FFEFDC" stroke-width="4"/>
+    <!-- 金色脸颊 -->
     <path d="M54 82C42 106 48 127 62 139c-8 7-13 17-14 29l131 1c0-12-5-24-12-33 18-12 23-37 13-69Z" fill="url(#gold)"/>
     <path d="M57 102q-5 29 30 39c-11 7-19 16-21 28h-15q1-18 13-31-16-14-12-36Z" fill="#FFA723" opacity=".55" stroke="none"/>
     <path d="M86 168c11-28 48-32 68 0" fill="#FFF4B3" stroke="none"/>
-    <!-- 蓝色发带 -->
-    <path d="M49 66c25-20 77-26 125-15 7 2 10 4 11 10l1 12c0 4-3 6-7 5-44-7-96 1-125 14-5 2-8-1-9-5l-1-10c-.5-5 .5-8 5-11Z" fill="url(#band)"/>
-    <path d="M53 71q14-9 38-13m10-1.8 5-.7M161 54q10 1 16 3" stroke="#A5DDFF" stroke-width="3"/>
-    <path d="M131 52.5 118 65l8-1-3 10.5 16-15-9 1.3 4.5-8.7Z" fill="#FFF" stroke="none"/>
+    <!-- 套头毛线帽，独立的绒球和翻边 -->
+    <path d="M45 79C34 45 42 14 70 4c-4-11-3-17 11-16 46-3 92 19 99 69L121 70Z" fill="url(#wool)"/>
+    <path d="M68 61Q57 25 90 4m11 50Q85 29 102 4m37 46Q133 16 112 3m53 49Q157 24 136 14" stroke="#B93443" opacity=".5" stroke-width="3"/>
+    <path d="M46 46c0-8 6-22 17-29M83-6q17 0 24 3" stroke="#FFAD8B" stroke-width="5"/>
+    <path d="M55 36l8 5 3-9 8 6 5-10 9 6m54-11 6-7 6 9 6-3" stroke="#FFEDA9" stroke-width="3.4"/>
+    <g transform="translate(115 23) rotate(-7)" stroke="#FFF8DF" stroke-width="3.5">
+      <path d="M0-13v26m-11.3-19.5 22.6 13m-22.6 0 22.6-13M-4-10 0-6l4-4M-4 10l4-4 4 4m-15-12 5-1 1-5m0 16-1-5-5-1m22-4-5-1-1-5m0 16 1-5 5-1"/>
+    </g>
+    <path d="M42 67c0-7 7-11 14-10 2-5 9-7 14-6 4-4 12-6 19-5 7-4 15-5 23-4 9-2 16-3 23-1 5-2 14-1 19 1 7-1 14-1 19 3 12-1 17 7 16 13 7 8 3 20-4 21-5 5-14 6-20 1-7 2-16 1-21-2-4 3-14 4-20 1-6 4-15 6-21 3-3 4-11 5-17 4-5 5-11 6-18 5-6 7-21 8-25-1-9-5-9-18-1-23Z" fill="url(#fleece)"/>
+    <path d="M46 75q1-9 12-9m9-4q6-6 13-5m18-3q21-6 35-5m20 1 13 1" stroke="#FFF" stroke-width="5"/>
+    <path d="M43 87q8 5 14-1m20-6q5 2 10 0m47-10q6 3 11 0m23 2q5 3 10 2" stroke="#AFD3E9" stroke-width="3"/>
+    <path d="M61-18c7-9 17-4 18 2 9 1 11 12 5 16 1 8-8 14-15 12-5 7-17 5-20-2-8 1-12-9-8-14-5-8 5-15 11-12 1-4 5-5 9-2Z" fill="url(#fleece)"/>
+    <path d="M49-6q2-4 7-3m6 17q7 0 8-4" stroke="#B6DAEB" stroke-width="3"/>
     <!-- 眼睛与笑脸 -->
     <g class="bird-eyes" stroke="none" fill="#1A3155">
       <ellipse cx="92" cy="105" rx="7.5" ry="10"/><ellipse cx="155" cy="99.3" rx="7.3" ry="9.7"/>
@@ -39,6 +48,9 @@
     </g>
     <path d="M112 114q4 16 14 15 11-.7 12-18Z" fill="#F07D34" stroke-width="3.5"/>
     <path d="M110 113c3-4 9-8 13-8s12 2 16 6c2.5 3-1 6-11 7-13 1-21-2-18-5Z" stroke-width="3.5" fill="#FF9B35"/>
+    <path d="M62 133c25 13 72 10 100-1 7-3 14 4 14 10 5 7 2 14-6 16-30 13-81 14-112 0-9-3-14-15-7-21 1-5 5-7 11-4Z" fill="url(#wool)"/>
+    <path d="M71 138q1 15-8 21m21-19q0 18-8 22m63-23q4 17 10 23" stroke="#FFF2CA" stroke-width="6"/>
+    <path d="M92 148q18 2 37-2" stroke="#FF9B74" stroke-width="4.5"/>
     <!-- 秒表 -->
     <g transform="rotate(15 186 140)">
       <path d="M180 108V94h12v14m12 3 8-8 8 8-9 8" fill="#448CFA"/>
@@ -55,8 +67,8 @@
     <path d="m73 171 2.5 4m12.5-8 2.4 3" stroke-width="3"/>
     <path d="M210 144c13-8 21-6 20 2 7 1 8 9 1 14-7 8-22 11-29 5-6-6-1-16 8-21Z" fill="url(#gold)" stroke-width="3.8"/>
     <path d="m224 150 5-4" stroke-width="3"/>
-    <g stroke="#EDA62C" stroke-width="4.2">
-      <path d="m197 35 7-13m4 26 15-5"/>
+    <g stroke="#4E9BD3" stroke-width="4.2">
+      <path d="m195 30 7-13m4 26 15-5"/>
     </g>
   </g>
 </svg>

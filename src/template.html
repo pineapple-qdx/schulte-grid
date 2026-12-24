@@ -3,19 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#EAF6FF">
+  <meta name="theme-color" content="#C1E7FC">
   <meta name="description" content="舒尔特表格游戏。15 个关卡，从 3×3 到 7×7。不限时，可自由选关，每次完成的用时只保存在当前浏览器。">
   <meta name="referrer" content="no-referrer">
-  <title>舒尔特方格</title>
+  <title>舒尔特方格 · 冬日版</title>
   <link rel="icon" href="__ICON_URL__" type="image/svg+xml">
   <style>
 <!-- style.css -->
+<!-- winter.css -->
   </style>
 </head>
 <body>
   <!-- icons.svg -->
-  <!-- sky.svg -->
   <div class="app">
+    <!-- sky.svg -->
     <header class="topbar">
       <div class="brand"><!-- logo.svg --><h1>舒尔特方格</h1></div>
       <nav aria-label="游戏工具">
@@ -26,6 +27,9 @@
         <button class="nav-link" type="button" data-action="help" aria-label="玩法说明">
           <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
           <span>玩法<span class="wide">说明</span></span>
+        </button>
+        <button class="nav-link snow-button" id="snow-button" type="button" data-action="snow" title="关闭飘雪" aria-label="背景飘雪" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
         </button>
         <button class="nav-link full" id="full" type="button" data-action="fullscreen" title="全屏" aria-label="全屏" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
@@ -39,6 +43,11 @@
           <div class="speech" id="tip">点击 <b>1</b> 开始计时</div>
         </div>
         <div class="panel">
+          <svg class="panel-crystals" viewBox="0 0 96 80" aria-hidden="true">
+            <use href="#crystal" x="37" y="4" width="56" height="56" transform="rotate(10 65 32)"/>
+            <use href="#crystal" x="6" y="39" width="28" height="28" transform="rotate(-10 20 53)"/>
+            <circle cx="22" cy="23" r="3" fill="currentColor"/><circle cx="77" cy="71" r="3" fill="currentColor"/>
+          </svg>
           <div class="meta">
             <div class="heading">
               <h2>第 <span id="level">1</span> 关</h2>
@@ -67,8 +76,10 @@
         </div>
       </section>
       <section class="play-area" aria-label="游戏区">
+        <!-- frost.svg -->
         <div class="board" id="board" role="group" aria-label="3 乘 3 数字方格" aria-describedby="how"></div>
         <div id="cover" class="cover" hidden>
+          <svg class="pause-snow" aria-hidden="true" viewBox="0 0 260 190"><use href="#crystal" x="16" y="14" width="42" height="42"/><use href="#crystal" x="200" y="55" width="26" height="26"/><use href="#crystal" x="168" y="140" width="54" height="54"/></svg>
           <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
           <span>已暂停</span>
           <button type="button" data-action="resume" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>继续游戏</button>

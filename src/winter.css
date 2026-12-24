@@ -1,0 +1,465 @@
+/* 冬日布景。所有风景均在交互层后方。 */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 58% 49% at 49% 47%, #f7fdff 1%, #edf9ff73 58%, transparent 100%),
+    radial-gradient(ellipse 30% 30% at 10% 35%, #fff4da77, transparent),
+    linear-gradient(#99d3f9 0%, #d0edfc 26%, #fff5eb 56%, #b4def5 72%, #edfbff);
+}
+.sky > * {
+  position: absolute;
+}
+.mountains {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.village-left,
+.village-right {
+  bottom: 0;
+  width: var(--subject, 18vw);
+  overflow: visible;
+}
+.village-left {
+  left: 0;
+  mask-image: linear-gradient(to right, black 82%, transparent 99%);
+}
+.village-right {
+  right: 0;
+  mask-image: linear-gradient(to left, black 82%, transparent 99%);
+}
+.sky.pine-only .chalet,
+.sky.pine-only .snow-friend {
+  display: none;
+}
+.sky.pine-only .village-left,
+.sky.pine-only .village-right {
+  width: min(20vw, 115px);
+}
+.village-left .woodland {
+  transform-origin: left bottom;
+  transform: scale(1.16);
+}
+.village-right .woodland {
+  transform-origin: right bottom;
+  transform: scale(1.16);
+}
+.sky-ice,
+.flurry {
+  inset: 0;
+  color: #fff;
+}
+.sky-ice svg {
+  position: absolute;
+}
+.crystal-a {
+  top: 14%;
+  left: 6%;
+  width: clamp(24px, 3.2vw, 64px);
+  opacity: 0.87;
+  transform: rotate(15deg);
+}
+.crystal-b {
+  top: 11%;
+  left: 37%;
+  width: clamp(18px, 2vw, 37px);
+  opacity: 0.85;
+  transform: rotate(-13deg);
+}
+.crystal-c {
+  top: 13%;
+  right: 4.5%;
+  width: clamp(30px, 3.3vw, 67px);
+  opacity: 0.82;
+  transform: rotate(-12deg);
+}
+.crystal-d {
+  top: 31%;
+  left: 3%;
+  width: clamp(15px, 1.6vw, 30px);
+  opacity: 0.9;
+}
+.flurry {
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.flurry i {
+  position: absolute;
+  display: block;
+  top: -12px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px #ecffff90;
+  animation: drift var(--duration) linear var(--offset) infinite both;
+}
+.flurry i:nth-child(3n) {
+  opacity: 0.72;
+}
+.flurry i:nth-child(6n) {
+  box-shadow: 0 0 6px 2px #fff;
+  opacity: 0.88;
+}
+.flurry i:nth-child(9n) {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.flurry i:nth-child(9n)::after,
+.flurry i:nth-child(9n)::before {
+  content: '';
+  position: absolute;
+  width: 2.4px;
+  height: 12px;
+  background: white;
+  border-radius: 60%;
+  left: 50%;
+  top: 0;
+}
+.flurry i:nth-child(9n)::after {
+  transform: rotate(90deg);
+}
+.flurry.still {
+  opacity: 0.42;
+}
+.flurry.still i,
+body.modal .flurry i {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(var(--wind), 36vh, 0);
+  }
+  70% {
+    transform: translate3d(calc(var(--wind) * -0.45), 72vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--wind), calc(100vh + 24px), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flurry i {
+    top: var(--rest);
+    animation: none !important;
+  }
+}
+.snow-button {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 1;
+}
+.snow-button .icon {
+  height: 52%;
+  width: 52%;
+  color: #126cab;
+}
+.snow-button[aria-pressed='false'] .icon {
+  color: #55768e;
+}
+.snow-button[aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  left: 48%;
+  width: 2px;
+  height: 62%;
+  background: #315779;
+  transform: rotate(-45deg);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.25px white;
+}
+.panel-crystals {
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  width: 24%;
+  color: #cee9f8;
+  pointer-events: none;
+}
+.frost {
+  pointer-events: none;
+  position: absolute;
+  top: calc(var(--side) * -0.046);
+  left: -1.72%;
+  width: 103.45%;
+  height: auto;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1px #2c81b333);
+}
+.pause-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #edfaff40;
+  pointer-events: none;
+}
+.cover > *:not(.pause-snow) {
+  position: relative;
+}
+.dialog {
+  background: linear-gradient(#f4fbff, #fff 36%);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 7px 0 #abdafa,
+    0 24px 72px #15396140;
+}
+.dialog .win-icon {
+  position: relative;
+  background: linear-gradient(150deg, #4dbdec, #096bbc);
+  box-shadow:
+    0 5px 0 #185c9d,
+    0 0 0 10px #dff5ff;
+}
+.win-icon::before,
+.win-icon::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  background: #84c8f0;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+.win-icon::before {
+  left: -27px;
+  top: 33px;
+}
+.win-icon::after {
+  right: -32px;
+  width: 23px;
+  height: 23px;
+}
+.result-block {
+  background: #edf9ff;
+}
+.result-time {
+  color: #0768b1;
+}
+@media (min-width: 1500px) and (min-height: 940px) and (orientation: landscape) {
+  .app {
+    --side: clamp(580px, min(40vw, 62vh), 714px);
+    --dash: clamp(376px, 25vw, 425px);
+  }
+  .topbar {
+    width: min(100%, 1520px);
+  }
+}
+@media (max-width: 1180px) {
+  .crystal-a {
+    left: 4%;
+  }
+  .crystal-c {
+    right: 3.4%;
+  }
+}
+@media (max-width: 880px) and (orientation: portrait),
+  (orientation: portrait) and (min-height: 1150px),
+  (max-width: 559px) {
+  .stage {
+    top: clamp(-22px, calc((var(--side) - var(--vh) + 388px) * 0.25), 0px);
+  }
+  .mountains {
+    width: 140%;
+    left: -20%;
+    height: 79%;
+    top: 21%;
+  }
+  .sky {
+    background: linear-gradient(#a9dafe 0%, #e1f5ff 24%, #f0faff 32%, #caecff 66%, #e0f4ff 73%, #effaff);
+  }
+  .sky-ice .crystal-a {
+    top: 11%;
+    left: 4%;
+    width: 6.5vw;
+  }
+  .sky-ice .crystal-b {
+    top: 9%;
+    left: 52%;
+    width: 5vw;
+  }
+  .sky-ice .crystal-c {
+    top: 12%;
+    right: 8%;
+    width: 4vw;
+  }
+  .sky-ice .crystal-d {
+    top: 54%;
+    left: 12%;
+  }
+  .panel-crystals {
+    display: none;
+  }
+  .heading h2,
+  .rule {
+    text-shadow: 0 1px 1px #fff;
+  }
+  .meta .size-badge {
+    background: #ffffffe0;
+  }
+  .frost {
+    --cap: min(calc(var(--side) * 0.035), calc(var(--space) - 6px));
+    top: calc(0px - var(--cap));
+    height: calc(var(--cap) * 3);
+  }
+  .speech {
+    right: min(46%, 100px);
+  }
+  .progress {
+    box-shadow:
+      0 4px 0 #acd5ed,
+      0 8px 14px #5595cf15;
+  }
+}
+@media (min-width: 560px) and (max-width: 880px) and (orientation: landscape) {
+  .panel-crystals {
+    width: 20%;
+  }
+  .crystal-a {
+    left: 14%;
+    top: 13%;
+  }
+  .crystal-b {
+    left: 40%;
+    top: 9%;
+  }
+  .crystal-c {
+    top: 15%;
+    right: 4%;
+  }
+}
+@media (max-width: 560px) {
+  .topbar nav {
+    gap: 7px;
+  }
+  .nav-link {
+    padding-inline: 10px;
+  }
+  .nav-link.snow-button,
+  .nav-link.full {
+    padding-inline: 0;
+  }
+  .speech {
+    right: 44%;
+  }
+}
+@media (max-width: 355px) {
+  .nav-link span {
+    display: none;
+  }
+  .topbar nav {
+    gap: 7px;
+  }
+  .topbar .nav-link {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+  .nav-link .icon {
+    font-size: 15.5px;
+  }
+  .speech {
+    right: 39%;
+    font-size: 12px;
+  }
+}
+@media (min-width: 356px) and (max-width: 375px) {
+  .topbar nav {
+    gap: 6px;
+  }
+  .nav-link:not(.snow-button, .full) {
+    padding-inline: 9px;
+  }
+  .speech {
+    right: 41%;
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) {
+  .panel-crystals {
+    width: 17%;
+  }
+  .frost {
+    transform-origin: 50% 34%;
+    transform: scaleY(0.45);
+  }
+  .sky-ice .crystal-c {
+    right: 5%;
+    width: 24px;
+  }
+  .topbar nav {
+    gap: 5px;
+  }
+  .nav-link {
+    padding-inline: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) and (max-width: 650px) {
+  .brand > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .brand h1 {
+    font-size: 14.5px;
+    letter-spacing: 0;
+  }
+  .brand {
+    gap: 4px;
+  }
+  .topbar nav {
+    gap: 4px;
+  }
+  .topbar .nav-link {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-width: 529px) and (max-height: 469px) {
+  .topbar nav {
+    gap: 5px;
+  }
+  .topbar .nav-link {
+    width: 28px;
+    height: 28px;
+  }
+  .meta {
+    gap: 6px;
+    left: 30px;
+  }
+  .meta h2 {
+    font-size: 15px;
+  }
+}
+@media (orientation: portrait) and (max-height: 745px) {
+  .stage {
+    top: clamp(-15px, calc((var(--side) - var(--vh) + 300px) * 0.25), 0px);
+  }
+  .mountains {
+    height: 100%;
+    top: 0;
+  }
+  .speech {
+    right: min(39%, 80px);
+  }
+}
+@media (orientation: portrait) and (max-height: 614px) {
+  .speech {
+    right: 35%;
+  }
+}
+@media (forced-colors: active) {
+  .sky,
+  .frost,
+  .panel-crystals,
+  .snow-button,
+  .pause-snow {
+    display: none;
+  }
+}

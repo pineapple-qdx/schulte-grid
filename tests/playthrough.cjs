@@ -33,6 +33,18 @@ async function run() {
     await page.goto(baseURL);
     assert.equal(await value('#level'), '1');
     assert.equal(await state(), 'ready');
+    // 浏览器要求减少动效时，雪花保持静止。开关不应改变棋盘或用时。
+    const snow = page.locator('#flurry');
+    const firstFlake = snow.locator('i').first();
+    assert.equal(await firstFlake.evaluate((el) => getComputedStyle(el).animationName), 'none');
+    const firstGrid = await page.locator('.tile').allTextContents();
+    await act('snow');
+    assert.equal(await snow.isVisible(), false);
+    assert.deepEqual(await page.locator('.tile').allTextContents(), firstGrid);
+    await page.reload();
+    assert.equal(await page.locator('#snow-button').getAttribute('aria-pressed'), 'false');
+    await act('snow');
+    assert.equal(await snow.isVisible(), true);
     const permutation = () =>
       page.locator('.tile').evaluateAll((items) => items.map((el) => Number(el.dataset.number)));
     const initial = await permutation();
@@ -66,11 +78,13 @@ async function run() {
       if (mode === 1) assert.ok(opacity > 0 && opacity < 1);
       else assert.equal(opacity, mode === 0 ? 0 : 1);
       if (id === 1) {
+        assert.ok(await snow.evaluate((el) => el.classList.contains('still')));
         await tap(4);
         assert.equal(await value('#next'), '2');
         await page.waitForTimeout(90);
         await act('pause');
         assert.equal(await state(), 'paused');
+        assert.equal(await snow.evaluate((el) => el.classList.contains('still')), false);
         const paused = await value('#digits');
         assert.notEqual(paused, '00:00.00');
         await page.waitForTimeout(170);

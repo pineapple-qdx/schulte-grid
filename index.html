@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#EAF6FF">
+  <meta name="theme-color" content="#C1E7FC">
   <meta name="description" content="舒尔特表格游戏。15 个关卡，从 3×3 到 7×7。不限时，可自由选关，每次完成的用时只保存在当前浏览器。">
   <meta name="referrer" content="no-referrer">
-  <title>舒尔特方格</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2048%2048%22%20width%3D%2248%22%20height%3D%2248%22%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%222%22%20y%3D%225%22%20rx%3D%225.5%22%20fill%3D%22%233278F7%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%222%22%20y%3D%2227%22%20rx%3D%225.5%22%20fill%3D%22%23255AD7%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%2224%22%20y%3D%2227%22%20rx%3D%225.5%22%20fill%3D%22%23499BFF%22%2F%3E%0A%20%20%3Crect%20width%3D%2219%22%20height%3D%2219%22%20x%3D%2226%22%20y%3D%222%22%20rx%3D%225.5%22%20fill%3D%22%23FFBC30%22%20transform%3D%22rotate(12%2035.5%2011.5)%22%2F%3E%0A%3C%2Fsvg%3E" type="image/svg+xml">
+  <title>舒尔特方格 · 冬日版</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2050%2050%22%20width%3D%2250%22%20height%3D%2250%22%20aria-hidden%3D%22true%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%227%22%20width%3D%2220%22%20height%3D%2219%22%20rx%3D%225.5%22%20fill%3D%22%231278D4%22%2F%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%2229%22%20width%3D%2220%22%20height%3D%2219%22%20rx%3D%225.5%22%20fill%3D%22%23105BAA%22%2F%3E%0A%20%20%3Crect%20x%3D%2225%22%20y%3D%2229%22%20width%3D%2220%22%20height%3D%2219%22%20rx%3D%225.5%22%20fill%3D%22%2336A6E8%22%2F%3E%0A%20%20%3Cg%20transform%3D%22rotate(11%2036%2014)%22%3E%0A%20%20%20%20%3Crect%20x%3D%2227%22%20y%3D%225%22%20width%3D%2220%22%20height%3D%2220%22%20rx%3D%225.5%22%20fill%3D%22%23FF7757%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M37%208v14m-6-10.5%2012%207m-12%200%2012-7m-8-2%202%202%202-2m-4%2011%202-2%202%202%22%20stroke%3D%22%23FFF%22%20fill%3D%22none%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%20%20%3Cpath%20fill%3D%22%23C5E7FF%22%20stroke%3D%22%2365BCE8%22%20stroke-width%3D%221%22%20d%3D%22M1%2012C1%205%205%203%209%204c3-3%2010-2%2012%202%203%201%203%206%201%207-1%201-1%206-3%206-3%200-1-7-4-7-5%200-4%204-8%202-2-1-6%201-6-2Z%22%2F%3E%0A%20%20%3Cpath%20fill%3D%22white%22%20d%3D%22M1.6%2010c.7-4.4%204-6.2%207.6-5.2%204.2-3.5%209.3-1.9%2011.3%201.7%202.8.6%203.5%205.4.4%205.3-2%200-1%204.2-2.1%204.1-1.2%200-.5-5.8-3.5-5.4-4.1%200-5.3%203.2-8.2%201.5-3.2-1-5.5.7-5.5-2Z%22%2F%3E%0A%20%20%3Cpath%20d%3D%22M7%2035h4m19%200h4%22%20stroke%3D%22%23BAE7FF%22%20stroke-width%3D%222.8%22%20stroke-linecap%3D%22round%22%2F%3E%0A%3C%2Fsvg%3E" type="image/svg+xml">
   <style>
 :root {
   color-scheme: light;
-  --ink: #1a3355;
-  --secondary: #546c8c;
-  --blue: #2062db;
-  --deep: #194fbd;
+  --ink: #153955;
+  --secondary: #446480;
+  --blue: #0466b8;
+  --deep: #0d5397;
   --line: #dfeaf8;
   --paper: #fff;
   --step: 6px;
@@ -43,7 +43,7 @@ body {
   min-height: 100%;
 }
 html {
-  background: #ebf6ff;
+  background: #e8f6ff;
 }
 body {
   font-family: var(--font);
@@ -139,59 +139,6 @@ svg {
   --dash: clamp(305px, calc(var(--side) * 0.66), 376px);
   --space: clamp(38px, 6vw, 99px);
 }
-.sky {
-  position: fixed;
-  overflow: hidden;
-  pointer-events: none;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 57% 58% at 50% 48%, #f8fcff 0%, #eff8ff80 60%, transparent 100%),
-    linear-gradient(180deg, #e7f5ff 0%, #eaf6ff 55%, #d7edff 100%);
-}
-.sky > * {
-  position: absolute;
-}
-.clouds {
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: clamp(170px, 29vh, 360px);
-}
-.sky-cloud {
-  opacity: 0.78;
-}
-.sky-left {
-  top: 18%;
-  width: min(15%, 245px);
-  left: -3%;
-}
-.sky-right {
-  top: 25%;
-  width: min(11%, 220px);
-  right: -1.5%;
-  opacity: 0.76;
-}
-.plane {
-  left: -1%;
-  bottom: 9%;
-  width: min(14.6vw, 230px);
-  opacity: 0.9;
-}
-.sky-stars {
-  right: 2.5%;
-  bottom: 24%;
-  width: min(8.6vw, 132px);
-}
-@media (min-width: 1021px) and (max-width: 1380px) {
-  .plane {
-    width: 10.3vw;
-    bottom: 7%;
-  }
-  .sky-stars {
-    width: 7vw;
-    right: 1.3%;
-  }
-}
 .topbar {
   width: min(100%, 1260px);
   margin: 0 auto;
@@ -221,7 +168,7 @@ svg {
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: 0.045em;
-  color: #1c385e;
+  color: #143d60;
 }
 .topbar nav {
   gap: 14px;
@@ -233,11 +180,12 @@ svg {
   font-size: 15px;
   font-weight: 600;
   border-radius: 24px;
-  color: #365379;
-  background: #ffffffdf;
+  color: #244e70;
+  background: #fffffff0;
   box-shadow:
-    0 2px 0 #c6dcf4,
-    0 4px 12px #699ace0a;
+    inset 0 0 0 1.5px #fff,
+    0 3px 0 #98c9e8,
+    0 5px 12px #5c97c01c;
 }
 .nav-link .icon {
   font-size: 16px;
@@ -305,12 +253,14 @@ svg {
   height: clamp(46px, calc(var(--dash) * 0.143), 54px);
   border-radius: 19px 19px 19px 6px;
   background: #fff;
-  box-shadow: 0 3px 0 #c3dff7;
+  box-shadow:
+    0 3px 0 #a6d4f0,
+    0 6px 14px #37699613;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  color: #32527a;
+  color: #26516f;
   font-size: clamp(14px, calc(var(--dash) * 0.046), 17px);
   font-weight: 600;
 }
@@ -332,12 +282,16 @@ svg {
   font-size: 1.2em;
 }
 .panel {
+  position: relative;
   border-radius: 28px;
   padding: calc(var(--dash) * 0.079) calc(var(--dash) * 0.082) calc(var(--dash) * 0.071);
-  background: #fff;
+  background: linear-gradient(165deg, #fff 24%, #f3fbff 100%);
   box-shadow:
-    0 var(--step) 0 #c3ddf5,
-    0 13px 28px #4879ba0f;
+    inset 0 0 0 3px #fff,
+    0 0 0 1px #afd9f3,
+    0 var(--step) 0 #aedaf3,
+    0 11px 1px -1px #88b8d96b,
+    0 18px 38px -5px #2a639c30;
 }
 .heading,
 .caption,
@@ -363,8 +317,8 @@ svg {
 }
 .size-badge {
   border-radius: 10px;
-  color: #1c5cca;
-  background: #e7f1ff;
+  color: #0d609e;
+  background: #def3ff;
   padding: 5px 12px;
   font-family: var(--digits);
   font-weight: 700;
@@ -386,7 +340,7 @@ svg {
 }
 .meta {
   padding-bottom: calc(var(--dash) * 0.056);
-  border-bottom: 2px dashed #e4edf8;
+  border-bottom: 2px dashed #d5eaf8;
 }
 .readouts {
   padding-top: calc(var(--dash) * 0.054);
@@ -409,7 +363,7 @@ svg {
   height: 48%;
   bottom: 11%;
   left: 33%;
-  background: #e7effa;
+  background: #d5eaf8;
 }
 .time {
   flex: 1;
@@ -445,7 +399,7 @@ svg {
   white-space: nowrap;
 }
 .target > strong {
-  color: #236cf3;
+  color: #0076ca;
   font-size: calc(var(--dash) * 0.13);
   line-height: 0.96;
   height: 0.96em;
@@ -474,14 +428,14 @@ svg {
 .track {
   flex: 1;
   min-width: 0;
-  background: #e9f1fb;
+  background: #ddecf7;
   border-radius: 99px;
   height: 10px;
   overflow: hidden;
 }
 .track > div {
   height: 100%;
-  background: #3a84fc;
+  background: linear-gradient(90deg, #0ca8df, #0973d5);
   width: 0;
   border-radius: 99px;
   transition: width 0.22s var(--ease);
@@ -489,7 +443,7 @@ svg {
 .count {
   display: flex;
   align-items: baseline;
-  color: #526d91;
+  color: #446480;
   gap: 7px;
   line-height: 1;
   font-size: 17px;
@@ -499,7 +453,7 @@ svg {
   font-weight: 400;
 }
 .count b {
-  color: #286def;
+  color: #0466ba;
 }
 .actions {
   margin-top: calc(var(--dash) * 0.068);
@@ -508,15 +462,16 @@ svg {
 .btn {
   border-radius: 17px;
   background: #fff;
-  color: #2c5691;
+  color: #1b557d;
   height: 56px;
   padding: 0 20px;
   gap: 9px;
   font-weight: 700;
   letter-spacing: 0.02em;
   box-shadow:
-    0 4px 0 #c0d8ef,
-    0 6px 13px #5288c814;
+    inset 0 0 0 1px #c9e6f8,
+    0 4px 0 #a0cdea,
+    0 7px 14px #396e9626;
   font-size: 17px;
 }
 .actions .btn {
@@ -531,11 +486,13 @@ svg {
   flex: 1;
 }
 .btn.primary {
-  background: linear-gradient(180deg, #276ff0, #205fe3);
+  background: linear-gradient(180deg, #0982cc 0%, #0574c9 15%, #0864be 100%);
   color: #fff;
   box-shadow:
-    0 5px 0 #154dbb,
-    0 8px 16px #1c70ed26;
+    inset 0 2px 0 #83dbf7,
+    inset 0 0 0 1.5px #0781d0,
+    0 5px 0 #0c529a,
+    0 9px 16px #2865ae33;
 }
 .btn .icon {
   stroke-width: 2.15;
@@ -545,7 +502,7 @@ svg {
   transform: translateY(2px);
 }
 .btn.primary:active:not(:disabled) {
-  box-shadow: 0 2px 0 #184fbf;
+  box-shadow: 0 2px 0 #104d91;
   transform: translateY(3px);
 }
 /* 方格按可用宽高中的较小值缩放。小格优先保留触控面积。 */
@@ -562,13 +519,16 @@ svg {
   --edge: clamp(5px, calc(var(--side) * 0.018), 11px);
   --cell-font: calc(var(--side) * 0.151);
   border-radius: var(--outer);
-  background: linear-gradient(150deg, #63abff 0%, #438dff 40%, #2872ed 97%);
+  background: linear-gradient(145deg, #79d7f7 0%, #56bef0 29%, #339be6 65%, #2580d6 100%);
   padding: var(--rim);
   box-shadow:
-    inset 0 3px 1px #ffffff59,
-    0 var(--edge) 0 #2162cd,
-    0 calc(var(--edge) + 10px) 30px #2a73dc26,
-    0 28px 65px #1f72db12;
+    inset 0 0 0 2px #b8eeff85,
+    inset 0 3px 0 #e3faffb3,
+    inset 0 -6px 10px #005fba22,
+    0 0 0 1px #54aee9,
+    0 var(--edge) 0 #1a6cbd,
+    0 calc(var(--edge) + 7px) 3px -2px #146aac21,
+    0 23px 38px -8px #2b6ea547;
 }
 .play-area[data-size='4'] {
   --cell-font: calc(var(--side) * 0.108);
@@ -611,15 +571,17 @@ svg {
 .tile {
   font: 700 var(--cell-font)/1 var(--digits);
   font-variant-numeric: tabular-nums;
-  color: #1d3659;
-  background: #fff;
+  color: #153956;
+  background: #fff linear-gradient(160deg, #fff 18%, #f8fdff 58%, #eef9ff);
   position: relative;
   border-radius: var(--round);
   isolation: isolate;
   align-self: stretch;
   box-shadow:
-    0 var(--key) 0 #c6defe,
-    0 calc(var(--key) + 2px) 2px #1c60c54a;
+    inset 0 0 0 2px #fff,
+    inset 0 calc(var(--key) * -1) 10px #d3f2ff5c,
+    0 var(--key) 0 #bbe4fa,
+    0 calc(var(--key) + 2px) 2px #1463a645;
   margin-bottom: var(--key);
   min-height: 0;
   min-width: 0;
@@ -654,7 +616,7 @@ svg {
   opacity: 0;
 }
 .board[data-mode='0'] .done {
-  background: #eaf4ff;
+  background: #d9f1ff;
   cursor: default;
 }
 .board[data-mode='1'] .done > span {
@@ -713,7 +675,7 @@ svg {
   justify-content: center;
   gap: 18px;
   border-radius: inherit;
-  background: linear-gradient(150deg, #579fff, #236bec);
+  background: linear-gradient(150deg, #278fcf, #1659a7);
   color: #fff;
   font-weight: 700;
   font-size: clamp(21px, calc(var(--side) * 0.055), 32px);
@@ -743,10 +705,10 @@ svg {
     transform: translateY(-1.5px);
   }
   .btn.primary:hover {
-    background: linear-gradient(180deg, #2369e9, #1856d8);
+    background: linear-gradient(180deg, #067bc1, #0752a5);
   }
   .tile:hover {
-    background-color: #f6fbff;
+    background: #f6fbff;
   }
 }
 
@@ -777,7 +739,7 @@ body.modal {
   animation: appear 0.2s var(--ease);
 }
 .dialog::backdrop {
-  background: #18396466;
+  background: #123f6361;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -795,7 +757,7 @@ body.modal-fallback::after {
   content: '';
   position: fixed;
   inset: 0;
-  background: #18396466;
+  background: #123f6361;
   z-index: 4;
 }
 .dialog:not([open]) {
@@ -894,9 +856,9 @@ body.modal-fallback::after {
   gap: 4px;
 }
 .level.chosen {
-  background: #2369e9;
+  background: #0870ba;
   color: #fff;
-  box-shadow: 0 3px 0 #1e54c3;
+  box-shadow: 0 3px 0 #074d97;
 }
 .level .icon {
   position: absolute;
@@ -1253,15 +1215,6 @@ body.modal-fallback::after {
     padding-right: 4vw;
     --space: 4.6vw;
   }
-  .plane {
-    width: 8.4vw;
-    bottom: 5%;
-  }
-  .sky-stars {
-    right: 0.8%;
-    bottom: 12%;
-    width: 6.2vw;
-  }
 }
 /* 手机竖屏和窄窗口。上方信息，中央方格，下方操作。 */
 @media (max-width: 880px) and (orientation: portrait),
@@ -1306,25 +1259,6 @@ body.modal-fallback::after {
   }
   .nav-link .icon {
     font-size: 15px;
-  }
-  .sky-left {
-    top: 23%;
-    width: 28%;
-    left: -10%;
-  }
-  .sky-right {
-    top: 16%;
-    width: 23%;
-    right: -10%;
-  }
-  .plane,
-  .sky-stars {
-    display: none;
-  }
-  .clouds {
-    height: 20vh;
-    width: 160%;
-    left: -32%;
   }
   .stage {
     display: grid;
@@ -1397,7 +1331,7 @@ body.modal-fallback::after {
     padding: 4px 7px;
     font-size: clamp(12px, calc(var(--side) * 0.038), 15px);
     border-radius: 8px;
-    background: #d6eaff;
+    background: #eaf8ff;
   }
   .rule {
     font-size: clamp(13px, calc(var(--side) * 0.041), 16px);
@@ -1944,10 +1878,6 @@ body.modal-fallback::after {
     font-size: 15px;
     border-radius: 13px;
   }
-  .sky-stars,
-  .plane {
-    display: none;
-  }
 }
 @media (orientation: landscape) and (max-height: 504px) and (min-width: 530px) {
   .app {
@@ -2004,9 +1934,7 @@ body.modal-fallback::after {
   }
   .topbar .full,
   .nav-link span,
-  .coach,
-  .sky-stars,
-  .plane {
+  .coach {
     display: none;
   }
   .panel {
@@ -2359,11 +2287,486 @@ body.modal-fallback::after {
     outline: 1px solid CanvasText;
   }
 }
+/* 冬日布景。所有风景均在交互层后方。 */
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+  background:
+    radial-gradient(ellipse 58% 49% at 49% 47%, #f7fdff 1%, #edf9ff73 58%, transparent 100%),
+    radial-gradient(ellipse 30% 30% at 10% 35%, #fff4da77, transparent),
+    linear-gradient(#99d3f9 0%, #d0edfc 26%, #fff5eb 56%, #b4def5 72%, #edfbff);
+}
+.sky > * {
+  position: absolute;
+}
+.mountains {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.village-left,
+.village-right {
+  bottom: 0;
+  width: var(--subject, 18vw);
+  overflow: visible;
+}
+.village-left {
+  left: 0;
+  mask-image: linear-gradient(to right, black 82%, transparent 99%);
+}
+.village-right {
+  right: 0;
+  mask-image: linear-gradient(to left, black 82%, transparent 99%);
+}
+.sky.pine-only .chalet,
+.sky.pine-only .snow-friend {
+  display: none;
+}
+.sky.pine-only .village-left,
+.sky.pine-only .village-right {
+  width: min(20vw, 115px);
+}
+.village-left .woodland {
+  transform-origin: left bottom;
+  transform: scale(1.16);
+}
+.village-right .woodland {
+  transform-origin: right bottom;
+  transform: scale(1.16);
+}
+.sky-ice,
+.flurry {
+  inset: 0;
+  color: #fff;
+}
+.sky-ice svg {
+  position: absolute;
+}
+.crystal-a {
+  top: 14%;
+  left: 6%;
+  width: clamp(24px, 3.2vw, 64px);
+  opacity: 0.87;
+  transform: rotate(15deg);
+}
+.crystal-b {
+  top: 11%;
+  left: 37%;
+  width: clamp(18px, 2vw, 37px);
+  opacity: 0.85;
+  transform: rotate(-13deg);
+}
+.crystal-c {
+  top: 13%;
+  right: 4.5%;
+  width: clamp(30px, 3.3vw, 67px);
+  opacity: 0.82;
+  transform: rotate(-12deg);
+}
+.crystal-d {
+  top: 31%;
+  left: 3%;
+  width: clamp(15px, 1.6vw, 30px);
+  opacity: 0.9;
+}
+.flurry {
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.flurry i {
+  position: absolute;
+  display: block;
+  top: -12px;
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 4px #ecffff90;
+  animation: drift var(--duration) linear var(--offset) infinite both;
+}
+.flurry i:nth-child(3n) {
+  opacity: 0.72;
+}
+.flurry i:nth-child(6n) {
+  box-shadow: 0 0 6px 2px #fff;
+  opacity: 0.88;
+}
+.flurry i:nth-child(9n) {
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.flurry i:nth-child(9n)::after,
+.flurry i:nth-child(9n)::before {
+  content: '';
+  position: absolute;
+  width: 2.4px;
+  height: 12px;
+  background: white;
+  border-radius: 60%;
+  left: 50%;
+  top: 0;
+}
+.flurry i:nth-child(9n)::after {
+  transform: rotate(90deg);
+}
+.flurry.still {
+  opacity: 0.42;
+}
+.flurry.still i,
+body.modal .flurry i {
+  animation-play-state: paused;
+}
+@keyframes drift {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  35% {
+    transform: translate3d(var(--wind), 36vh, 0);
+  }
+  70% {
+    transform: translate3d(calc(var(--wind) * -0.45), 72vh, 0);
+  }
+  100% {
+    transform: translate3d(var(--wind), calc(100vh + 24px), 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .flurry i {
+    top: var(--rest);
+    animation: none !important;
+  }
+}
+.snow-button {
+  position: relative;
+  padding: 0;
+  aspect-ratio: 1;
+}
+.snow-button .icon {
+  height: 52%;
+  width: 52%;
+  color: #126cab;
+}
+.snow-button[aria-pressed='false'] .icon {
+  color: #55768e;
+}
+.snow-button[aria-pressed='false']::after {
+  content: '';
+  position: absolute;
+  left: 48%;
+  width: 2px;
+  height: 62%;
+  background: #315779;
+  transform: rotate(-45deg);
+  border-radius: 3px;
+  box-shadow: 0 0 0 1.25px white;
+}
+.panel-crystals {
+  position: absolute;
+  top: 6%;
+  right: 5%;
+  width: 24%;
+  color: #cee9f8;
+  pointer-events: none;
+}
+.frost {
+  pointer-events: none;
+  position: absolute;
+  top: calc(var(--side) * -0.046);
+  left: -1.72%;
+  width: 103.45%;
+  height: auto;
+  z-index: 1;
+  overflow: visible;
+  filter: drop-shadow(0 2px 1px #2c81b333);
+}
+.pause-snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: #edfaff40;
+  pointer-events: none;
+}
+.cover > *:not(.pause-snow) {
+  position: relative;
+}
+.dialog {
+  background: linear-gradient(#f4fbff, #fff 36%);
+  box-shadow:
+    inset 0 0 0 3px #fff,
+    0 7px 0 #abdafa,
+    0 24px 72px #15396140;
+}
+.dialog .win-icon {
+  position: relative;
+  background: linear-gradient(150deg, #4dbdec, #096bbc);
+  box-shadow:
+    0 5px 0 #185c9d,
+    0 0 0 10px #dff5ff;
+}
+.win-icon::before,
+.win-icon::after {
+  content: '';
+  position: absolute;
+  top: 6px;
+  width: 16px;
+  height: 16px;
+  background: #84c8f0;
+  clip-path: polygon(50% 0, 63% 37%, 100% 50%, 63% 63%, 50% 100%, 37% 63%, 0 50%, 37% 37%);
+}
+.win-icon::before {
+  left: -27px;
+  top: 33px;
+}
+.win-icon::after {
+  right: -32px;
+  width: 23px;
+  height: 23px;
+}
+.result-block {
+  background: #edf9ff;
+}
+.result-time {
+  color: #0768b1;
+}
+@media (min-width: 1500px) and (min-height: 940px) and (orientation: landscape) {
+  .app {
+    --side: clamp(580px, min(40vw, 62vh), 714px);
+    --dash: clamp(376px, 25vw, 425px);
+  }
+  .topbar {
+    width: min(100%, 1520px);
+  }
+}
+@media (max-width: 1180px) {
+  .crystal-a {
+    left: 4%;
+  }
+  .crystal-c {
+    right: 3.4%;
+  }
+}
+@media (max-width: 880px) and (orientation: portrait),
+  (orientation: portrait) and (min-height: 1150px),
+  (max-width: 559px) {
+  .stage {
+    top: clamp(-22px, calc((var(--side) - var(--vh) + 388px) * 0.25), 0px);
+  }
+  .mountains {
+    width: 140%;
+    left: -20%;
+    height: 79%;
+    top: 21%;
+  }
+  .sky {
+    background: linear-gradient(#a9dafe 0%, #e1f5ff 24%, #f0faff 32%, #caecff 66%, #e0f4ff 73%, #effaff);
+  }
+  .sky-ice .crystal-a {
+    top: 11%;
+    left: 4%;
+    width: 6.5vw;
+  }
+  .sky-ice .crystal-b {
+    top: 9%;
+    left: 52%;
+    width: 5vw;
+  }
+  .sky-ice .crystal-c {
+    top: 12%;
+    right: 8%;
+    width: 4vw;
+  }
+  .sky-ice .crystal-d {
+    top: 54%;
+    left: 12%;
+  }
+  .panel-crystals {
+    display: none;
+  }
+  .heading h2,
+  .rule {
+    text-shadow: 0 1px 1px #fff;
+  }
+  .meta .size-badge {
+    background: #ffffffe0;
+  }
+  .frost {
+    --cap: min(calc(var(--side) * 0.035), calc(var(--space) - 6px));
+    top: calc(0px - var(--cap));
+    height: calc(var(--cap) * 3);
+  }
+  .speech {
+    right: min(46%, 100px);
+  }
+  .progress {
+    box-shadow:
+      0 4px 0 #acd5ed,
+      0 8px 14px #5595cf15;
+  }
+}
+@media (min-width: 560px) and (max-width: 880px) and (orientation: landscape) {
+  .panel-crystals {
+    width: 20%;
+  }
+  .crystal-a {
+    left: 14%;
+    top: 13%;
+  }
+  .crystal-b {
+    left: 40%;
+    top: 9%;
+  }
+  .crystal-c {
+    top: 15%;
+    right: 4%;
+  }
+}
+@media (max-width: 560px) {
+  .topbar nav {
+    gap: 7px;
+  }
+  .nav-link {
+    padding-inline: 10px;
+  }
+  .nav-link.snow-button,
+  .nav-link.full {
+    padding-inline: 0;
+  }
+  .speech {
+    right: 44%;
+  }
+}
+@media (max-width: 355px) {
+  .nav-link span {
+    display: none;
+  }
+  .topbar nav {
+    gap: 7px;
+  }
+  .topbar .nav-link {
+    aspect-ratio: 1;
+    padding-inline: 0;
+  }
+  .nav-link .icon {
+    font-size: 15.5px;
+  }
+  .speech {
+    right: 39%;
+    font-size: 12px;
+  }
+}
+@media (min-width: 356px) and (max-width: 375px) {
+  .topbar nav {
+    gap: 6px;
+  }
+  .nav-link:not(.snow-button, .full) {
+    padding-inline: 9px;
+  }
+  .speech {
+    right: 41%;
+    font-size: 12px;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) {
+  .panel-crystals {
+    width: 17%;
+  }
+  .frost {
+    transform-origin: 50% 34%;
+    transform: scaleY(0.45);
+  }
+  .sky-ice .crystal-c {
+    right: 5%;
+    width: 24px;
+  }
+  .topbar nav {
+    gap: 5px;
+  }
+  .nav-link {
+    padding-inline: 0;
+  }
+}
+@media (orientation: landscape) and (max-height: 504px) and (max-width: 650px) {
+  .brand > svg {
+    width: 22px;
+    height: 22px;
+  }
+  .brand h1 {
+    font-size: 14.5px;
+    letter-spacing: 0;
+  }
+  .brand {
+    gap: 4px;
+  }
+  .topbar nav {
+    gap: 4px;
+  }
+  .topbar .nav-link {
+    width: 29px;
+    height: 29px;
+  }
+}
+@media (max-width: 529px) and (max-height: 469px) {
+  .topbar nav {
+    gap: 5px;
+  }
+  .topbar .nav-link {
+    width: 28px;
+    height: 28px;
+  }
+  .meta {
+    gap: 6px;
+    left: 30px;
+  }
+  .meta h2 {
+    font-size: 15px;
+  }
+}
+@media (orientation: portrait) and (max-height: 745px) {
+  .stage {
+    top: clamp(-15px, calc((var(--side) - var(--vh) + 300px) * 0.25), 0px);
+  }
+  .mountains {
+    height: 100%;
+    top: 0;
+  }
+  .speech {
+    right: min(39%, 80px);
+  }
+}
+@media (orientation: portrait) and (max-height: 614px) {
+  .speech {
+    right: 35%;
+  }
+}
+@media (forced-colors: active) {
+  .sky,
+  .frost,
+  .panel-crystals,
+  .snow-button,
+  .pause-snow {
+    display: none;
+  }
+}
   </style>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="defs" aria-hidden="true" width="0" height="0">
   <defs>
+    <symbol id="i-snow" viewBox="0 0 24 24">
+      <path d="M12 1.7v20.6M3.1 6.85l17.8 10.3M3.1 17.15l17.8-10.3M9.3 3.6 12 6.3l2.7-2.7m-5.4 16.8 2.7-2.7 2.7 2.7M3.4 10l3.7-1 .9-3.7M16 18.7l.9-3.7 3.7-1m0-4-3.7-1-.9-3.7M8 18.7 7.1 15l-3.7-1" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="crystal" viewBox="0 0 64 64">
+      <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path id="frost-branch" d="M32 2v60M25 8l7 6 7-6M22 16l10 7.5L42 16M25 56l7-6 7 6M22 48l10-7.5L42 48"/>
+        <use href="#frost-branch" transform="rotate(60 32 32)"/><use href="#frost-branch" transform="rotate(120 32 32)"/>
+        <path d="m32 23.5 7.4 4.25v8.5L32 40.5l-7.4-4.25v-8.5Z"/>
+      </g>
+    </symbol>
     <symbol id="i-history" viewBox="0 0 24 24">
       <path d="M3.7 8.2A9.2 9.2 0 1 1 3.5 15M3 3.4V9h5.6M12 7.2v5l3.3 2"/>
     </symbol>
@@ -2414,38 +2817,248 @@ body.modal-fallback::after {
     </symbol>
   </defs>
 </svg>
-  <div class="sky" aria-hidden="true">
-  <svg class="sky-cloud sky-left" viewBox="0 0 236 86" fill="white">
-    <path d="M4 76c1-15 15-29 38-26C46 11 104-8 128 37c24-21 59-4 60 21 29-5 41 7 44 18H4Z"/>
+  <div class="app">
+    <div class="sky" aria-hidden="true">
+  <!-- 远处的雪岭按视口铺开，左右近景分别等比缩放。 -->
+  <svg class="mountains" viewBox="0 0 1600 1000" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="glacier" x2="0" y2="1">
+        <stop stop-color="#A8D6F2"/><stop offset="1" stop-color="#E6F6FF"/>
+      </linearGradient>
+      <linearGradient id="slope" x2="0" y2="1">
+        <stop stop-color="#82BFE7"/><stop offset=".8" stop-color="#BDDEF6"/>
+      </linearGradient>
+      <linearGradient id="snowlight" x2=".18" y2="1">
+        <stop stop-color="#FFFAEE"/><stop offset=".57" stop-color="#F4FBFF"/><stop offset="1" stop-color="#D4EBFB"/>
+      </linearGradient>
+      <linearGradient id="pines" x2="0" y2="1">
+        <stop stop-color="#78AED6"/><stop offset="1" stop-color="#B1DAF0"/>
+      </linearGradient>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="#FFF" stop-opacity=".97"/><stop offset="1" stop-color="#FFF" stop-opacity=".15"/>
+      </linearGradient>
+      <linearGradient id="spruce-coat" x2=".9" y2=".24">
+        <stop stop-color="#22739A"/><stop offset=".6" stop-color="#398FB2"/><stop offset="1" stop-color="#64BBD1"/>
+      </linearGradient>
+      <linearGradient id="pine-frost" x2=".24" y2="1">
+        <stop stop-color="#FFFFFF"/><stop offset=".6" stop-color="#F3FCFF"/><stop offset="1" stop-color="#C3E9FA"/>
+      </linearGradient>
+      <linearGradient id="sunshine" x1="0" x2=".3" y2="1">
+        <stop stop-color="#FFF3BF"/><stop offset="1" stop-color="#FFB35D"/>
+      </linearGradient>
+      <linearGradient id="fresh-snow" x2=".1" y2="1">
+        <stop stop-color="#FFF"/><stop offset=".6" stop-color="#E9F8FF"/><stop offset="1" stop-color="#C7E6F9"/>
+      </linearGradient>
+      <radialGradient id="ember"><stop stop-color="#FFEB9F" stop-opacity=".88"/><stop offset="1" stop-color="#FFBF62" stop-opacity="0"/></radialGradient>
+      <linearGradient id="frosty" x1=".12" y1="0" x2=".67" y2=".8">
+        <stop stop-color="#F7FDFF"/><stop offset=".65" stop-color="#FCFFFF"/><stop offset="1" stop-color="#C7E8FC"/>
+      </linearGradient>
+      <path id="evergreen" d="M2 0 9 24 5 23 14 40 9 39 18 58 12 56 22 78H-19L-9 56-14 58-6 39-10 40-2 23-5 24Z" fill="currentColor"/>
+      <g id="grove">
+        <use href="#evergreen" transform="translate(0 12) scale(1.1 1)"/>
+        <use href="#evergreen" transform="translate(18 24) scale(.9 .8)"/>
+        <use href="#evergreen" transform="translate(33 4) scale(.98 1.07)"/>
+        <use href="#evergreen" transform="translate(49 36) scale(.84 .76)"/>
+        <use href="#evergreen" transform="translate(66 18) scale(.92 1)"/>
+        <use href="#evergreen" transform="translate(86 -14) scale(1.06 1.32)"/>
+        <use href="#evergreen" transform="translate(103 16) scale(.96 .97)"/>
+        <use href="#evergreen" transform="translate(125 -2) scale(.99 1.17)"/>
+        <use href="#evergreen" transform="translate(144 15) scale(.91 1.1)"/>
+        <use href="#evergreen" transform="translate(163 29) scale(.97 .82)"/>
+        <use href="#evergreen" transform="translate(179 9) scale(1 1.04)"/>
+      </g>
+      <g id="fir">
+        <path d="M81 226h19l4 78H77Z" fill="#476587"/>
+        <path d="M88 234h9l-2 65H82Z" fill="#385A77"/>
+        <path d="M90 138Q67 190 8 237q-13 20 22 18-8 19 34 12 19 22 52 2 42 6 36-13 33 3 21-20-58-49-83-98Z" fill="#2A6E98"/>
+        <path d="M88 137Q57 194 6 227c-19 25 27 25 45 14-13 17 27 23 48-2 22 25 49 13 43 4 28 6 50-3 30-22-35-28-59-57-84-84Z" fill="url(#spruce-coat)"/>
+        <path d="M18 213C-6 224-6 249 21 246q13 15 37-4c17 12 29-5 40-8 8 4 23 20 42 11 21 9 42 3 38-13-2-11-11-17-25-23l-61-63Z" fill="#9AD2F1"/>
+        <path d="M16 213C-6 222 0 242 21 237q12 10 30-1c12 5 20 4 32-6 14-11 24 8 43 7q7-1 15-4 24 13 35 0c5-8-3-21-16-26-11-7-44-61-65-61-24 13-60 54-79 67Z" fill="url(#pine-frost)"/>
+        <path d="M14 229q29-28 56-24m53-8q23 10 33 23" stroke="#AED9F2" stroke-width="6" stroke-linecap="round" fill="none"/>
+        <path d="M88 84q-22 56-66 97c-21 18 7 30 23 21-4 14 18 11 28 7q12 15 38-2c22 10 35 1 30-8 20 10 40-3 26-18-40-42-60-78-79-97Z" fill="#267397"/>
+        <path d="M87 87q-13 44-65 84c-14 19 2 25 18 19q6 11 25 2c14 13 40 0 46-4 13 10 26 12 34 0 16 10 37 0 9-21Z" fill="url(#spruce-coat)"/>
+        <path d="M31 154c-34 24-13 43 4 37 11 10 29 3 43-7 11-4 12 10 34 7 8-2 14-5 19-5 8 14 52 8 34-15q-28-24-49-63l-54-1Z" fill="#A1D7F4"/>
+        <path d="M31 150c-29 22-16 39 3 32 8 8 26 6 38-4 13-7 12 6 36 4 8-2 17-8 23-6 13 13 49 9 32-11-27-22-29-45-57-68l-36-7Z" fill="url(#pine-frost)"/>
+        <path d="M90 34Q77 69 43 113c-24 25 4 35 22 28q1 14 29 3c16 9 35 3 32-7 18 7 36-6 21-22Q106 74 90 34Z" fill="#3282A4"/>
+        <path d="M86 34Q72 75 40 104c-23 25 7 36 24 28 8 10 23 2 36-4q9 9 22 3c25 9 40-6 21-26Q113 73 99 46Z" fill="#9DD1F2"/>
+        <path d="M85 31Q68 74 42 96c-24 23-1 36 19 25 21 10 31-1 40-4 7 5 11 9 22 6 18 6 34-2 22-18Q114 73 98 44Z" fill="url(#pine-frost)"/>
+        <path d="M74 51C51 74 49 90 77 85q16 13 28-1c17 9 32-2 21-14L91 13Z" fill="#4492AF"/>
+        <path d="M83 8Q73 43 62 56c-9 21 2 26 17 20 10 6 18 4 23-2 18 10 31-2 20-16Q106 36 98 9q-7-15-15-1Z" fill="#ACD7F3"/>
+        <path d="M83 5Q72 39 63 53c-8 14 1 20 17 14 8 7 13 5 21 0 13 8 27 3 19-11C107 37 104 18 97 4q-7-10-14 1Z" fill="url(#pine-frost)"/>
+        <g fill="#FFF">
+          <ellipse cx="30" cy="218" rx="14" ry="6" transform="rotate(-25 30 218)"/>
+          <ellipse cx="132" cy="162" rx="14" ry="5" transform="rotate(23 132 162)"/>
+          <ellipse cx="70" cy="103" rx="9" ry="4" transform="rotate(-32 70 103)"/>
+        </g>
+      </g>
+      <g id="snow-sprig" fill="none" stroke-linecap="round">
+        <path d="M0 1q-6-18-20-24M-1-3q5-22 18-30M4-13l18-4M-6-11l-2-21" stroke="#658FB5" stroke-width="3"/>
+        <g fill="#E96A55"><circle cx="-20" cy="-23" r="5"/><circle cx="18" cy="-33" r="4.2"/><circle cx="-8" cy="-32" r="4"/><circle cx="23" cy="-17" r="5"/></g>
+        <path d="M-25-24q4-5 9-2m32-8 4-1m-1 17 5-1" stroke="white" stroke-width="4"/>
+      </g>
+    </defs>
+    <g fill="url(#haze)">
+      <path d="M0 209C35 190 93 200 114 211q26-35 79-21 34 13 37 32c32-9 80 3 100 22Q198 261 0 244Z" opacity=".87"/>
+      <path d="M69 275q80-20 109-11 39-24 85 6 49-9 70 13H56Z" opacity=".45"/>
+      <path d="M326 125q37-10 85-6 18-15 45-12 25 2 36 14 27-6 44 1 24 0 40 8H314Z" opacity=".5"/>
+      <path d="M1600 222q-51-14-81 8c-33-35-91-37-111-11-26-2-51 19-55 28q-55-6-99 19 206 11 346-3Z" opacity=".88"/>
+      <path d="M952 156q52-5 84-2 39-18 75 1 52-2 77 7H955Z" opacity=".42"/>
+    </g>
+    <path d="m0 454 90-79 37-9 76-75q17-16 38 4l87 84 75-51q14-8 23 4l101 90 121-80q19-9 30 6l126 112 122-72q11-6 26 5l97 52 153-144q7-5 14 0l87 57 79-39q21-19 35-1l107 80 116-47 120 62v567H0Z" fill="url(#glacier)"/>
+    <path d="m92 375 35-9 76-75q17-16 38 4l87 84-57-39 8 23-52-38-35 43 13-28-51 47 7-20-49 25ZM1122 375l80-74q7-5 14 0l87 57-35-9-35-23 6 14-29-21-30 33-2-12-32 33Z" fill="url(#snowlight)"/>
+    <path d="M-12 392l36 19 31-12 57-53q18-19 38 1l74 68 61 16 49 42 53-29 31 13 119-83q15-9 30 3l154 130 95 27 105-66 49-12 60-39 121 67 67-32 85-56 86 21 70-42 33-6 93-71q17-11 29 0l40 43 24-3 62 44v514H-12Z" fill="url(#slope)"/>
+    <path d="M-12 392l36 19 31-12 57-53q18-19 38 1l74 68 61 16 49 42-89-39-12 15-45-47 16 33-56-47-14 21-8-31-29 30 16-35-51 51 15-24-35 31-31 12-23-14Z" fill="url(#snowlight)"/>
+    <path d="m129 342-16 31-51 51 15-24-35 31-42 12v51l24-14 40-31-13 34 45-50 29-55 9 31 14-21-11-11Z" fill="#B0D8F2"/>
+    <path d="m1394 376 28-7 93-71q17-11 29 0l40 43 24-3 36 27-2 60-58-56-14 6-12-25-17-13 6 33-24-17-48 46 26-45-25 10-48 45 24-34-37 21-30 6-74 53Z" fill="url(#snowlight)"/>
+    <path d="m1529 302-34 45-19 17-15 18 6-12-48 49-39 31-25 40 82-57-6 18 54-52 31-54 7 8Z" fill="#B4D8EF"/>
+    <path d="M0 494Q251 565 440 531C698 454 860 659 1200 555q294-147 400-103v548H0Z" fill="#CAE6F8"/>
+    <g color="#B1D4EF">
+      <use href="#grove" transform="translate(0 479) scale(1.3 1.2) rotate(8)"/>
+      <use href="#grove" transform="translate(235 519) scale(1.1)"/>
+      <use href="#grove" transform="translate(436 502) scale(1.35 1.24)"/>
+      <use href="#grove" transform="translate(690 528) scale(1.5 1.24)"/>
+      <use href="#grove" transform="translate(972 518) scale(1.2)"/>
+      <use href="#grove" transform="translate(1190 522) scale(1.25) rotate(-6)"/>
+      <use href="#grove" transform="translate(1418 484) scale(1.16 1.35) rotate(-8)"/>
+    </g>
+    <path d="M-20 553Q205 618 386 570t423 66q347-25 513-81 182-68 304-44v500H-20Z" fill="#B1D4EF"/>
+    <path d="M-20 575q186 70 370 28 171-39 474 34 165-62 405-35 187-82 391-67v417H-20Z" fill="#E5F6FF"/>
+    <g color="#84B8DA">
+      <use href="#grove" transform="translate(-65 538) scale(1.7 1.86) rotate(7)"/>
+      <use href="#grove" transform="translate(208 628) scale(1.7 1.28)"/>
+      <use href="#grove" transform="translate(472 602) scale(1.77 1.82)"/>
+      <use href="#grove" transform="translate(790 624) scale(1.7 1.6)"/>
+      <use href="#grove" transform="translate(1085 583) scale(1.57 2.16)"/>
+      <use href="#grove" transform="translate(1344 599) scale(1.55 1.62) rotate(-12)"/>
+    </g>
+    <path d="M0 625Q283 726 604 704T1055 694q319-53 545-108v414H0Z" fill="url(#pines)"/>
+    <path d="M0 727q238-72 528-1t542-9q262-97 530-31v350H0Z" fill="url(#fresh-snow)"/>
+    <path d="M0 738q304-11 467 59t567-17q-435 128-733 85l-301-54Z" fill="#C8E6F7"/>
+    <path d="M1600 737q-160-74-501 42-184 66-496 36 326 81 997 1Z" fill="#D8F0FF"/>
+    <path d="M-10 796q217-36 580 49t865-9l191-34v218H-10Z" fill="url(#fresh-snow)"/>
+    <path d="M0 861q166-4 355 21 228 31 432 10-268 60-787 17Z" fill="#CFE9F9"/>
+    <path d="M1600 843q-209-49-480 7-180 39-531 45 529 79 1011-52Z" fill="#CFEBFD"/>
+    <path d="M0 921q314 87 689 17t911 12v50H0Z" fill="#F5FCFF"/>
+    <path d="M0 888q239-19 543 64t693-15l364-25v88H0Z" fill="url(#fresh-snow)"/>
   </svg>
-  <svg class="sky-cloud sky-right" viewBox="0 0 236 86" fill="white">
-    <path d="M2 79c2-18 24-20 42-18 5-26 30-35 51-19 16-58 102-44 102 9 19-2 34 10 36 28Z"/>
-  </svg>
-  <svg viewBox="0 0 1440 285" preserveAspectRatio="none" class="clouds" fill="none">
-    <path d="M0 12c59 0 101 38 107 85 47-29 117-12 140 42 37-18 90 4 104 30 99-58 180-23 208 22 64-25 139-20 178 4 76-72 179-55 221-11 40-30 111-39 156-5 30-43 91-62 142-37 19-42 58-62 100-54 8-38 49-60 84-61v258H0Z" fill="white" opacity=".49"/>
-    <path d="M0 100c38-11 104 3 127 64 34-11 87-6 113 41 52-27 110-9 132 21 48-15 99-2 134 19 72-39 154-26 192 6 46-28 98-28 138-5 42-39 109-55 182-23 41-46 122-55 165-20 17-37 69-59 123-40 16-47 64-88 134-77v199H0Z" fill="white" opacity=".83"/>
-  </svg>
-  <svg viewBox="0 0 215 165" class="plane" fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M-8 152c61-49 118 3 121-40 3-35-46-32-41 4 6 42 68 20 90-43" stroke="#86BAEB" stroke-width="2.6" stroke-dasharray="7 9"/>
-    <g transform="translate(124 6) rotate(-8 38 35)">
-      <path d="m4 23 73-16-38 61-6-27Z" fill="#FAFDFF" stroke="#8FBFF4" stroke-width="2.5"/>
-      <path d="M33 41 77 7 27 34l-8 18Z" fill="#83B9FC" stroke="#8ABBF5" stroke-width="2.5"/>
-      <path d="m19 52 4-21 54-24-47 31Z" fill="#BBDFFF" stroke="#8ABBF5" stroke-width="2.5"/>
+
+
+  <svg class="village-left" viewBox="0 -122 360 682" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="cabin" x2=".2" y2="1">
+        <stop stop-color="#995C51"/><stop offset=".56" stop-color="#CF7B57"/><stop offset="1" stop-color="#F4AE70"/>
+      </linearGradient>
+      <g id="lit-window">
+        <rect x="-4" y="-3" width="42" height="49" rx="5" fill="#9E5651"/>
+        <rect width="34" height="39" rx="4" fill="url(#sunshine)" stroke="#734957" stroke-width="3"/>
+        <path d="M17 1v37M0 17h34" stroke="#91535A" stroke-width="3"/>
+        <ellipse cx="17" cy="19" rx="39" ry="41" fill="url(#ember)" opacity=".53"/>
+        <rect x="-5" y="37" width="44" height="9" rx="4.5" fill="#D1ECFB"/>
+        <rect x="-5" y="36" width="44" height="6" rx="3" fill="#FFF"/>
+      </g>
+    </defs>
+    <g class="woodland">
+      <use href="#fir" transform="translate(50 145) scale(.7 .94)"/>
+      <use href="#fir" transform="translate(121 223) scale(.48 .62)"/>
+      <use href="#fir" transform="translate(-104 24) scale(1.52 1.46)"/>
+      <path d="M-30 423q74-36 159-12l200 50-14 43H-30Z" fill="#EFFBFF"/>
+    </g>
+    <g class="chalet" stroke-linejoin="round" stroke-linecap="round">
+      <ellipse cx="132" cy="470" rx="139" ry="21" fill="#8CC8ED" opacity=".52"/>
+      <path d="M69 350H218v115H32l1-81Z" fill="#774A50"/>
+      <path d="M36 378l83-93 62 95v92H36Z" stroke="#794959" stroke-width="4" fill="url(#cabin)"/>
+      <path d="M180 375h63v85l-63 12Z" fill="#A75D51" stroke="#744453" stroke-width="4"/>
+      <g fill="none" stroke="#A76252" opacity=".64" stroke-width="3">
+        <path d="M38 400h139m-139 14h139m-139 14h139m-139 14h139M60 372h104m-90-15h75"/>
+      </g>
+      <g fill="#FFD49B" opacity=".9"><circle cx="42" cy="397" r="4"/><circle cx="42" cy="412" r="4"/><circle cx="42" cy="426" r="4"/><circle cx="42" cy="439" r="4"/></g>
+      <path d="M107 465v-54a18 18 0 0 1 39 0v54Z" fill="#724659" stroke="#F2AD6F" stroke-width="4"/>
+      <path d="M114 415v-4a12.6 12.6 0 0 1 25 0v4Z" fill="#FFCD71"/>
+      <circle cx="115" cy="437" r="2.9" fill="#FFDA83"/>
+      <use href="#lit-window" transform="translate(57 398)"/>
+      <use href="#lit-window" transform="translate(198 400) skewY(-6) scale(.88 .9)"/>
+      <use href="#lit-window" transform="translate(97 342) scale(.65 .67)"/>
+      <path d="M9 388 100 283 190 385h71l-70-99-87-8L3 372Z" fill="#744659" stroke="#744659" stroke-width="5"/>
+      <path d="M95 291q0-18 23-21l65 5q16 1 23 11l57 76c9 14-2 21-16 19l-63 1Z" fill="#9BCDEB"/>
+      <path d="M101 285q-1-13 17-17l67 5c14 1 19 7 25 16l50 66c10 15 0 21-13 19-9 7-17 4-20 0-9-3-15 3-21 3-9 0-11-7-24-4Z" fill="url(#pine-frost)"/>
+      <path d="m116 279 71 92m-44-89 40 48" stroke="#BCDFF1" stroke-width="6"/>
+      <path d="m107 296 66 89c8 8 26 1 19-12l-75-98c-7-12-22-10-33 1l-89 99v16q8 13 18 1c10 4 13-5 17-13 6-3 10-7 12-15l41-46Z" fill="#BBDCF3"/>
+      <path d="m105 289 68 88c8 8 19 1 13-10l-69-95c-8-12-24-10-34 1l-90 99v13q8 13 17 1 14 2 19-16c6-1 9-7 11-12l44-48Z" fill="white"/>
+      <path d="M154 289v-51l31 1v56l-17 4Z" fill="#D17459" stroke="#934F48" stroke-width="3"/>
+      <path d="M155 247h15v50l-15-6Z" fill="#A3534F"/>
+      <rect x="148" y="231" width="43" height="15" rx="4" fill="#8E4F53"/>
+      <path d="M147 239c-8-10 8-14 12-13 5-6 14-3 18-1 13-2 22 3 14 13-6 3-8 0-14 4-6 3-10 0-15-2-7 1-8 5-15-1Z" fill="url(#pine-frost)"/>
+      <g fill="#FFF" opacity=".85">
+        <path d="M157 211c-6-10 4-21 15-18 10-11 26 1 20 11 0 10-16 16-22 10-4 4-11 1-13-3Z"/>
+        <path d="M167 173c-14-15-4-30 12-30 11-15 36-9 34 5 15 2 14 25-2 26-5 14-21 10-25 4-6 4-14 1-19-5Z" opacity=".78"/>
+        <path d="M137 113c-14-13-1-36 12-35 12-21 43-14 47 4 24-1 31 28 14 38-12 11-25 8-34 3-17 9-30 4-39-10Z" opacity=".45"/>
+      </g>
+      <path d="M-12 441q39-27 70 7 27-3 43 15c36-9 59-3 68 5 10-15 35-18 48-15 23-18 63-11 78 16q35 2 65 18v73H0Z" fill="url(#fresh-snow)"/>
+      <path d="M-20 474q35-16 71-9t75 22q91 20 218 8l16 37v28H0Z" fill="url(#pine-frost)"/>
+      <path d="M0 510q75-25 140 0c52 19 109 10 140 16Q156 561 0 532Z" fill="#C6E7FA"/>
+      <use href="#snow-sprig" transform="translate(49 510) rotate(-11)"/>
+      <path d="M-4 524q17-23 44-18c9-5 25 0 26 6q55-7 83 16 102-6 201 32H0Z" fill="#F5FCFF"/>
     </g>
   </svg>
-  <svg viewBox="0 0 125 120" class="sky-stars" fill="none" stroke-width="3.3" stroke-linecap="round">
-    <path d="M38 50v19m-9.5-9.5h19" stroke="#86BEFD"/>
-    <path d="M93 11q.7 14 14 15-13 1-14 15-1-14-14-15 13-1 14-15Z" fill="#FFCD57" stroke="#FFCD57"/>
-    <circle cx="91" cy="99" r="4.8" stroke="#A7CFFF"/>
+  <svg class="village-right" viewBox="0 -122 360 682" xmlns="http://www.w3.org/2000/svg">
+    <g class="woodland">
+      <use href="#fir" transform="translate(113 174) scale(.64 .94)"/>
+      <use href="#fir" transform="translate(189 105) scale(.9 1.14)"/>
+      <use href="#fir" transform="translate(177 4) scale(1.76 1.52)"/>
+      <use href="#fir" transform="translate(279 209) scale(.86 .98)"/>
+      <path d="M0 467Q184 458 360 393v167H0Z" fill="url(#fresh-snow)"/>
+    </g>
+    <g class="snow-friend" stroke-linecap="round" stroke-linejoin="round">
+      <ellipse cx="204" cy="510" rx="119" ry="15" fill="#98CDEC" opacity=".54"/>
+      <g stroke="#895958" stroke-width="7" fill="none">
+        <path d="M160 436q-32-37-68-44m27 11-10-24M266 430q40-40 37-82m-10 43 26-18"/>
+      </g>
+      <path d="M146 493c-25-52 5-116 53-118 52-5 97 52 75 112-15 34-111 35-128 6Z" stroke="#9FCFEB" stroke-width="3.5" fill="url(#frosty)"/>
+      <path d="M148 468q-9-46 25-67" stroke="white" stroke-width="7" fill="none"/>
+      <g fill="#326286"><circle cx="192" cy="426" r="6"/><circle cx="191" cy="454" r="6"/><circle cx="196" cy="482" r="6"/></g>
+      <path d="m251 390q46-11 56 14l-4 34-7-7-8 8-5-6-5 4q-3-23-30-24Z" fill="#E84647" stroke="#BC454C" stroke-width="3"/>
+      <path d="M281 417q9 5 23 1" fill="none" stroke="#FFD699" stroke-width="6"/>
+      <path d="M162 369q37 24 88 4c14-1 19 23 6 30-24 14-80 7-101-6-12-9-7-27 7-28Z" fill="#F75043" stroke="#C4464A" stroke-width="3.5"/>
+      <path d="M164 388q10 4 16 5m36-9q-1 10 2 17m12-20q-1 11 4 19" stroke="#FFDB9F" stroke-width="6" fill="none"/>
+      <path d="M187 389q-6 42 31 61l13-18 3-9q-18-7-22-32Z" fill="#FF644D" stroke="#CE4B48" stroke-width="3"/>
+      <path d="m206 433 11-17" stroke="#FFDC9B" stroke-width="7"/>
+      <ellipse cx="204" cy="334" rx="62" ry="55" stroke="#A8D8EF" stroke-width="3.4" fill="url(#frosty)"/>
+      <g transform="rotate(-9 198 337)">
+        <g fill="#244763"><ellipse cx="168" cy="329" rx="4.5" ry="6.5"/><ellipse cx="211" cy="329" rx="5" ry="6.5"/></g>
+        <path d="m186 334-34 9 34 4q9-6 0-13Z" fill="#FF8B3E" stroke="#E07439" stroke-width="1.8"/>
+        <path d="M180 356q11 10 25-1" stroke="#244763" stroke-width="4" fill="none"/>
+        <ellipse cx="227" cy="343" rx="10" ry="5.5" fill="#FFA798"/>
+        <path d="M146 308q11-29 40-39l-4-12q-7-9 9-15c6-10 19-6 23-1 10 0 16 14 8 22 5 4 3 9 0 11q35 5 40 36Z" fill="#2778AF" stroke="#286493" stroke-width="3"/>
+        <path d="M182 254q19-7 39-3M155 295q28-20 87-12" stroke="#78C8E7" stroke-width="6" fill="none"/>
+        <circle cx="201" cy="248" r="15" fill="#FFF" stroke="#C2E5F8" stroke-width="2"/>
+        <path d="M142 299q50-18 122 0 8 10 0 20-65-17-121-1-11-10-1-19Z" fill="#389BC6" stroke="#286697" stroke-width="3"/>
+        <path d="M151 303q38-13 102 0" fill="none" stroke="#C5E8FF" stroke-width="9" stroke-dasharray="2 10"/>
+      </g>
+      <path d="M5 540q51-24 103-16 14-20 57-17 21-4 36 6 26-11 52-7 16-17 37-15 26-14 70-11v80H0Z" fill="url(#pine-frost)"/>
+      <use href="#snow-sprig" transform="translate(318 493) rotate(12) scale(.83)"/>
+      <path d="M260 510c8-17 48-27 79-16 4-4 13-6 21-6v43Z" fill="#FFF"/>
+    </g>
   </svg>
+  <div class="sky-ice">
+    <svg class="crystal-a" viewBox="0 0 64 64"><use href="#crystal"/></svg>
+    <svg class="crystal-b" viewBox="0 0 64 64"><use href="#crystal"/></svg>
+    <svg class="crystal-c" viewBox="0 0 64 64"><use href="#crystal"/></svg>
+    <svg class="crystal-d" viewBox="0 0 64 64"><use href="#crystal"/></svg>
+  </div>
+  <div class="flurry" id="flurry"></div>
 </div>
-  <div class="app">
     <header class="topbar">
-      <div class="brand"><svg viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-  <rect width="19" height="19" x="2" y="5" rx="5.5" fill="#3278F7"/>
-  <rect width="19" height="19" x="2" y="27" rx="5.5" fill="#255AD7"/>
-  <rect width="19" height="19" x="24" y="27" rx="5.5" fill="#499BFF"/>
-  <rect width="19" height="19" x="26" y="2" rx="5.5" fill="#FFBC30" transform="rotate(12 35.5 11.5)"/>
+      <div class="brand"><svg viewBox="0 0 50 50" width="50" height="50" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <rect x="2" y="7" width="20" height="19" rx="5.5" fill="#1278D4"/>
+  <rect x="2" y="29" width="20" height="19" rx="5.5" fill="#105BAA"/>
+  <rect x="25" y="29" width="20" height="19" rx="5.5" fill="#36A6E8"/>
+  <g transform="rotate(11 36 14)">
+    <rect x="27" y="5" width="20" height="20" rx="5.5" fill="#FF7757"/>
+    <path d="M37 8v14m-6-10.5 12 7m-12 0 12-7m-8-2 2 2 2-2m-4 11 2-2 2 2" stroke="#FFF" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <path fill="#C5E7FF" stroke="#65BCE8" stroke-width="1" d="M1 12C1 5 5 3 9 4c3-3 10-2 12 2 3 1 3 6 1 7-1 1-1 6-3 6-3 0-1-7-4-7-5 0-4 4-8 2-2-1-6 1-6-2Z"/>
+  <path fill="white" d="M1.6 10c.7-4.4 4-6.2 7.6-5.2 4.2-3.5 9.3-1.9 11.3 1.7 2.8.6 3.5 5.4.4 5.3-2 0-1 4.2-2.1 4.1-1.2 0-.5-5.8-3.5-5.4-4.1 0-5.3 3.2-8.2 1.5-3.2-1-5.5.7-5.5-2Z"/>
+  <path d="M7 35h4m19 0h4" stroke="#BAE7FF" stroke-width="2.8" stroke-linecap="round"/>
 </svg><h1>舒尔特方格</h1></div>
       <nav aria-label="游戏工具">
         <button class="nav-link" type="button" data-action="history" aria-label="用时记录">
@@ -2455,6 +3068,9 @@ body.modal-fallback::after {
         <button class="nav-link" type="button" data-action="help" aria-label="玩法说明">
           <svg class="icon" aria-hidden="true"><use href="#i-help"/></svg>
           <span>玩法<span class="wide">说明</span></span>
+        </button>
+        <button class="nav-link snow-button" id="snow-button" type="button" data-action="snow" title="关闭飘雪" aria-label="背景飘雪" aria-pressed="true">
+          <svg class="icon" aria-hidden="true"><use href="#i-snow"/></svg>
         </button>
         <button class="nav-link full" id="full" type="button" data-action="fullscreen" title="全屏" aria-label="全屏" hidden>
           <svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg>
@@ -2469,31 +3085,40 @@ body.modal-fallback::after {
     <linearGradient id="gold" x1=".4" y1="0" x2=".62" y2="1">
       <stop stop-color="#FFF18A"/><stop offset=".52" stop-color="#FFDB4C"/><stop offset="1" stop-color="#FFBE24"/>
     </linearGradient>
-    <linearGradient id="band" x1=".2" y1="0" x2=".72" y2="1">
-      <stop stop-color="#69BDFF"/><stop offset=".32" stop-color="#3D91FF"/><stop offset="1" stop-color="#2461DC"/>
+    <linearGradient id="wool" x1="0" y1=".15" x2=".7" y2="1">
+      <stop stop-color="#FF996B"/><stop offset=".44" stop-color="#FF6251"/><stop offset="1" stop-color="#DB3C46"/>
+    </linearGradient>
+    <linearGradient id="fleece" x1=".3" y1="0" x2=".46" y2="1">
+      <stop stop-color="#FFF"/><stop offset=".55" stop-color="#FFF9F0"/><stop offset="1" stop-color="#CEE8F6"/>
     </linearGradient>
     <linearGradient id="watch" x1="0" y1="0" x2=".8" y2="1">
       <stop stop-color="#91DBFF"/><stop offset=".52" stop-color="#549FFF"/><stop offset="1" stop-color="#276CEE"/>
     </linearGradient>
   </defs>
-  <g stroke-linecap="round" stroke-linejoin="round" stroke="#243858" stroke-width="4">
-    <!-- 发带的两条飘带 -->
-    <path d="M55 78C32 75 27 55 9 67c5-18 27-27 50-4l7 10Z" fill="url(#band)"/>
-    <path d="M53 72C42 68 32 89 12 84c8 17 31 17 49-2Z" fill="#438AF7"/>
-    <path d="M49 71c-8-4-12-7-17-7.5M49 81q-8 6-14 7" stroke="#2359BA" stroke-width="2.7"/>
-    <!-- 金色的小翅膀 -->
-    <path d="M74 126c-13 0-24-6-34-16-6-6-12-3-10 6-9-5-13 0-8 10-10 2-3 15 5 20 16 10 32 8 54-3Z" fill="url(#gold)"/>
-    <path d="M37 138c10 6 20 4 30 0" stroke="#F9AC25" stroke-width="4"/>
-    <!-- 头顶和羽毛 -->
-    <path d="M54 95C48 64 58 40 83 29 81 18 72 13 68 12c9-5 23-4 32 6 2-6 8-11 16-11-4 5-5 11-2 14 36-1 62 18 69 49l-6 26Z" fill="url(#gold)"/>
-    <path d="M70 50q8-11 21-14m29-5q13 0 24 6" stroke="#FFF9BD" stroke-width="5"/>
+  <g stroke-linecap="round" stroke-linejoin="round" stroke="#193B58" stroke-width="4">
+    <!-- 风吹起的围巾和流苏 -->
+    <path d="M66 137C34 137 36 98 4 100l3 26c21 0 16 32 57 31Z" fill="url(#wool)"/>
+    <path d="M16 103l3 25m5-20 3 25" stroke="#FFF1C8" stroke-width="4.2"/>
+    <path d="m3 103-6 1m7 9-7 1m8 8-6 1" stroke-width="3"/>
+    <path d="M62 149C35 140 27 156 8 146l-4 17c21 14 43-7 62 2Z" fill="#F15148"/>
+    <path d="m19 151-4 15m11-15-3 14" stroke="#FFEFDC" stroke-width="4"/>
+    <!-- 金色脸颊 -->
     <path d="M54 82C42 106 48 127 62 139c-8 7-13 17-14 29l131 1c0-12-5-24-12-33 18-12 23-37 13-69Z" fill="url(#gold)"/>
     <path d="M57 102q-5 29 30 39c-11 7-19 16-21 28h-15q1-18 13-31-16-14-12-36Z" fill="#FFA723" opacity=".55" stroke="none"/>
     <path d="M86 168c11-28 48-32 68 0" fill="#FFF4B3" stroke="none"/>
-    <!-- 蓝色发带 -->
-    <path d="M49 66c25-20 77-26 125-15 7 2 10 4 11 10l1 12c0 4-3 6-7 5-44-7-96 1-125 14-5 2-8-1-9-5l-1-10c-.5-5 .5-8 5-11Z" fill="url(#band)"/>
-    <path d="M53 71q14-9 38-13m10-1.8 5-.7M161 54q10 1 16 3" stroke="#A5DDFF" stroke-width="3"/>
-    <path d="M131 52.5 118 65l8-1-3 10.5 16-15-9 1.3 4.5-8.7Z" fill="#FFF" stroke="none"/>
+    <!-- 套头毛线帽，独立的绒球和翻边 -->
+    <path d="M45 79C34 45 42 14 70 4c-4-11-3-17 11-16 46-3 92 19 99 69L121 70Z" fill="url(#wool)"/>
+    <path d="M68 61Q57 25 90 4m11 50Q85 29 102 4m37 46Q133 16 112 3m53 49Q157 24 136 14" stroke="#B93443" opacity=".5" stroke-width="3"/>
+    <path d="M46 46c0-8 6-22 17-29M83-6q17 0 24 3" stroke="#FFAD8B" stroke-width="5"/>
+    <path d="M55 36l8 5 3-9 8 6 5-10 9 6m54-11 6-7 6 9 6-3" stroke="#FFEDA9" stroke-width="3.4"/>
+    <g transform="translate(115 23) rotate(-7)" stroke="#FFF8DF" stroke-width="3.5">
+      <path d="M0-13v26m-11.3-19.5 22.6 13m-22.6 0 22.6-13M-4-10 0-6l4-4M-4 10l4-4 4 4m-15-12 5-1 1-5m0 16-1-5-5-1m22-4-5-1-1-5m0 16 1-5 5-1"/>
+    </g>
+    <path d="M42 67c0-7 7-11 14-10 2-5 9-7 14-6 4-4 12-6 19-5 7-4 15-5 23-4 9-2 16-3 23-1 5-2 14-1 19 1 7-1 14-1 19 3 12-1 17 7 16 13 7 8 3 20-4 21-5 5-14 6-20 1-7 2-16 1-21-2-4 3-14 4-20 1-6 4-15 6-21 3-3 4-11 5-17 4-5 5-11 6-18 5-6 7-21 8-25-1-9-5-9-18-1-23Z" fill="url(#fleece)"/>
+    <path d="M46 75q1-9 12-9m9-4q6-6 13-5m18-3q21-6 35-5m20 1 13 1" stroke="#FFF" stroke-width="5"/>
+    <path d="M43 87q8 5 14-1m20-6q5 2 10 0m47-10q6 3 11 0m23 2q5 3 10 2" stroke="#AFD3E9" stroke-width="3"/>
+    <path d="M61-18c7-9 17-4 18 2 9 1 11 12 5 16 1 8-8 14-15 12-5 7-17 5-20-2-8 1-12-9-8-14-5-8 5-15 11-12 1-4 5-5 9-2Z" fill="url(#fleece)"/>
+    <path d="M49-6q2-4 7-3m6 17q7 0 8-4" stroke="#B6DAEB" stroke-width="3"/>
     <!-- 眼睛与笑脸 -->
     <g class="bird-eyes" stroke="none" fill="#1A3155">
       <ellipse cx="92" cy="105" rx="7.5" ry="10"/><ellipse cx="155" cy="99.3" rx="7.3" ry="9.7"/>
@@ -2505,6 +3130,9 @@ body.modal-fallback::after {
     </g>
     <path d="M112 114q4 16 14 15 11-.7 12-18Z" fill="#F07D34" stroke-width="3.5"/>
     <path d="M110 113c3-4 9-8 13-8s12 2 16 6c2.5 3-1 6-11 7-13 1-21-2-18-5Z" stroke-width="3.5" fill="#FF9B35"/>
+    <path d="M62 133c25 13 72 10 100-1 7-3 14 4 14 10 5 7 2 14-6 16-30 13-81 14-112 0-9-3-14-15-7-21 1-5 5-7 11-4Z" fill="url(#wool)"/>
+    <path d="M71 138q1 15-8 21m21-19q0 18-8 22m63-23q4 17 10 23" stroke="#FFF2CA" stroke-width="6"/>
+    <path d="M92 148q18 2 37-2" stroke="#FF9B74" stroke-width="4.5"/>
     <!-- 秒表 -->
     <g transform="rotate(15 186 140)">
       <path d="M180 108V94h12v14m12 3 8-8 8 8-9 8" fill="#448CFA"/>
@@ -2521,14 +3149,19 @@ body.modal-fallback::after {
     <path d="m73 171 2.5 4m12.5-8 2.4 3" stroke-width="3"/>
     <path d="M210 144c13-8 21-6 20 2 7 1 8 9 1 14-7 8-22 11-29 5-6-6-1-16 8-21Z" fill="url(#gold)" stroke-width="3.8"/>
     <path d="m224 150 5-4" stroke-width="3"/>
-    <g stroke="#EDA62C" stroke-width="4.2">
-      <path d="m197 35 7-13m4 26 15-5"/>
+    <g stroke="#4E9BD3" stroke-width="4.2">
+      <path d="m195 30 7-13m4 26 15-5"/>
     </g>
   </g>
 </svg>
           <div class="speech" id="tip">点击 <b>1</b> 开始计时</div>
         </div>
         <div class="panel">
+          <svg class="panel-crystals" viewBox="0 0 96 80" aria-hidden="true">
+            <use href="#crystal" x="37" y="4" width="56" height="56" transform="rotate(10 65 32)"/>
+            <use href="#crystal" x="6" y="39" width="28" height="28" transform="rotate(-10 20 53)"/>
+            <circle cx="22" cy="23" r="3" fill="currentColor"/><circle cx="77" cy="71" r="3" fill="currentColor"/>
+          </svg>
           <div class="meta">
             <div class="heading">
               <h2>第 <span id="level">1</span> 关</h2>
@@ -2557,8 +3190,26 @@ body.modal-fallback::after {
         </div>
       </section>
       <section class="play-area" aria-label="游戏区">
+        <svg class="frost" aria-hidden="true" viewBox="0 0 600 80" preserveAspectRatio="none" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="icicle" x1="0" x2=".98" y1=".55" y2=".55">
+      <stop stop-color="#73C9F3"/><stop offset=".42" stop-color="#E2FAFF"/><stop offset=".6" stop-color="#FFFEFD"/><stop offset="1" stop-color="#7CC3EC"/>
+    </linearGradient>
+    <linearGradient id="soft-snow" x1=".5" x2=".5" y1=".35" y2="1">
+      <stop stop-color="#FFF"/><stop offset=".68" stop-color="#F6FDFF"/><stop offset="1" stop-color="#D6F2FF"/>
+    </linearGradient>
+  </defs>
+  <path d="M8 31 20 35 15 64Q13 69 12 63ZM24 30l9 2-3 16q-2 5-3-1ZM573 28l12 4-4 30q-1.5 5-3 0ZM585 29l10 4-4 43q-1.3 4-3-1Z" fill="url(#icicle)" stroke="#8DD2F7" stroke-width="1"/>
+  <path d="M5 41C3 31 15 21 27 21q10-15 31-9c12-13 46-9 57-2q18-5 29 2c14-6 33-2 40 6 11-2 27 5 18 11-6 5-29 2-41 1-8 13-16 5-19 3-8-5-13-1-21-2-12 8-36 4-47 2-11-2-13 5-17 5-8 1-12-4-20-2-11 1-9 6-17 6C16 48 6 49 5 41Z" fill="#87CEED"/>
+  <path d="M4 37C3 27 15 17 27 17q10-15 31-9c12-13 46-9 57-2q18-5 29 2c14-6 33-2 40 6 11-2 27 5 18 11-6 5-29 2-41 1-8 13-16 5-19 3-8-5-13-1-21-2-12 8-36 4-47 2-11-2-13 5-17 5-8 1-12-4-20-2-11 1-9 6-17 6C16 44 5 45 4 37Z" fill="url(#soft-snow)"/>
+  <path d="M218 26q10-6 22-4c7-6 28-8 44-2q13-2 21 5c4 4-3 6-12 5l-19-1q-7 4-23 1l-26 1q-13-1-7-5Z" fill="#ECF9FF"/>
+  <path d="M394 26q11-7 36-5c9-7 24-11 39-8 13-9 39-9 54-4q17-8 34 3 17-2 24 10c12-2 21 16 12 24-6 5-13-1-15-4-9 2-12-4-17-8-15 0-17 6-26 1-8-4-18-5-29-1q-7 5-17 1c-6-5-11-3-17-2-13 2-16-5-30 1-5 4-11 4-16 0-8-2-36 3-32-8Z" fill="#8ED6F6"/>
+  <path d="M394 22q11-7 36-5c9-7 24-11 39-8 13-9 39-9 54-4q17-8 34 3 17-2 24 10c12-2 21 16 12 24-6 5-13-1-15-4-9 2-12-4-17-8-15 0-17 6-26 1-8-4-18-5-29-1q-7 5-17 1c-6-5-11-3-17-2-13 2-16-5-30 1-5 4-11 4-16 0-8-2-36 3-32-8Z" fill="url(#soft-snow)"/>
+  <g fill="white"><circle cx="336" cy="23" r="3"/><circle cx="380" cy="23" r="5"/><circle cx="200" cy="7" r="3.5"/><circle cx="450" cy="4" r="2.5"/></g>
+</svg>
         <div class="board" id="board" role="group" aria-label="3 乘 3 数字方格" aria-describedby="how"></div>
         <div id="cover" class="cover" hidden>
+          <svg class="pause-snow" aria-hidden="true" viewBox="0 0 260 190"><use href="#crystal" x="16" y="14" width="42" height="42"/><use href="#crystal" x="200" y="55" width="26" height="26"/><use href="#crystal" x="168" y="140" width="54" height="54"/></svg>
           <svg class="icon" aria-hidden="true"><use href="#i-pause"/></svg>
           <span>已暂停</span>
           <button type="button" data-action="resume" class="btn"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>继续游戏</button>
@@ -2701,6 +3352,10 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
   const content = $('dialog-inner');
   const other = $('other-button');
   const full = $('full');
+  const snowButton = $('snow-button');
+  const flurry = $('flurry');
+  const snowKey = 'schulte.winter.snow';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sessionRecords = [];
   const prefix = 'schulte.round.v1.';
   const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -2778,6 +3433,67 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
     $('announce').textContent = message;
   }
 
+  // 只创建一次。装饰单独排布，不占用洗牌随机数，也不参与计时循环。
+  function makeSnow() {
+    const flakes = document.createDocumentFragment();
+    for (let i = 0; i < 64; i++) {
+      const flake = document.createElement('i');
+      const start = ((i * 37 + 7) % 64) / 64;
+      const duration = 14 + ((31 * i) % 17);
+      flake.style.left = ((i * 61.8034 + 2) % 100) + '%';
+      flake.style.setProperty('--rest', Math.round(start * 100) + '%');
+      flake.style.setProperty('--size', 2 + ((i * 7) % 5) * 1.15 + 'px');
+      flake.style.setProperty('--wind', ((i * 13) % 62) - 30 + 'px');
+      flake.style.setProperty('--offset', -(start * duration).toFixed(2) + 's');
+      flake.style.setProperty('--duration', duration + 's');
+      flakes.appendChild(flake);
+    }
+    flurry.appendChild(flakes);
+  }
+
+  function setSnow(visible, save = false) {
+    flurry.hidden = !visible;
+    snowButton.setAttribute('aria-pressed', String(visible));
+    const label = reducedMotion.matches ? '背景雪花' : '背景飘雪';
+    snowButton.setAttribute('aria-label', label);
+    snowButton.title = (visible ? '关闭' : '开启') + label;
+    if (!save) return;
+    tell(label + (visible ? '已开启' : '已关闭'));
+    try {
+      localStorage.setItem(snowKey, visible ? 'on' : 'off');
+    } catch {
+      // 禁止本地存储时仍可在本页开关雪花。
+    }
+  }
+
+  function loadSnow() {
+    let enabled = true;
+    try {
+      enabled = localStorage.getItem(snowKey) !== 'off';
+    } catch {
+      /* 按默认状态显示。 */
+    }
+    setSnow(enabled);
+  }
+
+  /* 近景与操作区之间留出空隙。两幅图都以 360 为基准宽度，
+     小屋与雪人的边界约占宽度的 3/4，高度从底部向上约 338 个单位。 */
+  function layoutSnowfield() {
+    const sky = document.querySelector('.sky');
+    const bounds = sky.getBoundingClientRect();
+    const controls = document.querySelector('.actions').getBoundingClientRect();
+    const boardBox = board.parentElement.getBoundingClientRect();
+    const margin = bounds.width < 600 ? 9 : 16;
+    const freeLeft = Math.min(controls.left, boardBox.left) - bounds.left;
+    const freeRight = bounds.right - Math.max(controls.right, boardBox.right);
+    const fromSide = (Math.min(freeLeft, freeRight) - margin) / 0.76;
+    const fromFoot = (bounds.bottom - Math.max(controls.bottom + 6, boardBox.bottom + 11) - margin) / 0.94;
+    const spare = Math.max(fromSide, fromFoot);
+    const width = Math.min(spare, bounds.width * 0.35, bounds.height * 0.34, 422);
+    sky.classList.toggle('pine-only', width < 54);
+    sky.style.setProperty('--subject', Math.round(Math.max(0, width)) + 'px');
+  }
+
   function updateTip() {
     clearTimeout(messageTimeout);
     const tip = $('tip');
@@ -2815,6 +3531,7 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
     tick();
     updateTip();
     stage.dataset.state = round.state;
+    flurry.classList.toggle('still', round.state === 'running');
     cover.hidden = round.state !== 'paused';
     board.setAttribute('aria-hidden', String(!cover.hidden));
     if (round.state === 'ready') control(other, 'shuffle', 'shuffle', '换一盘');
@@ -3286,6 +4003,8 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
         return appendRecords();
       case 'fullscreen':
         return toggleFull();
+      case 'snow':
+        return setSnow(flurry.hidden, true);
       case 'shuffle':
         return startLevel(round.level.id, keyboard);
       case 'choose':
@@ -3388,12 +4107,27 @@ if (typeof module !== 'undefined' && module.exports) module.exports = Schulte;
     if (document.hidden) background();
   });
   window.addEventListener('pagehide', background);
-  window.addEventListener('storage', () => {
+  window.addEventListener('storage', (event) => {
+    if (event.key === snowKey || event.key === null) loadSnow();
     if (page === 'history') listHistory();
   });
   document.addEventListener('fullscreenchange', reflectFull);
   full.hidden = !(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+  makeSnow();
+  loadSnow();
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', () => setSnow(!flurry.hidden));
+  }
   startLevel(1);
+  layoutSnowfield();
+  if (typeof ResizeObserver !== 'undefined') {
+    const watcher = new ResizeObserver(layoutSnowfield);
+    watcher.observe(document.querySelector('.sky'));
+    watcher.observe(stage);
+    watcher.observe(document.querySelector('.topbar'));
+  } else {
+    window.addEventListener('resize', layoutSnowfield);
+  }
 })();
   </script>
 </body>

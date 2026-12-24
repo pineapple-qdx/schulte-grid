@@ -10,6 +10,10 @@
   const content = $('dialog-inner');
   const other = $('other-button');
   const full = $('full');
+  const snowButton = $('snow-button');
+  const flurry = $('flurry');
+  const snowKey = 'schulte.winter.snow';
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const sessionRecords = [];
   const prefix = 'schulte.round.v1.';
   const icon = (name) => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
@@ -87,6 +91,67 @@
     $('announce').textContent = message;
   }
 
+  // 只创建一次。装饰单独排布，不占用洗牌随机数，也不参与计时循环。
+  function makeSnow() {
+    const flakes = document.createDocumentFragment();
+    for (let i = 0; i < 64; i++) {
+      const flake = document.createElement('i');
+      const start = ((i * 37 + 7) % 64) / 64;
+      const duration = 14 + ((31 * i) % 17);
+      flake.style.left = ((i * 61.8034 + 2) % 100) + '%';
+      flake.style.setProperty('--rest', Math.round(start * 100) + '%');
+      flake.style.setProperty('--size', 2 + ((i * 7) % 5) * 1.15 + 'px');
+      flake.style.setProperty('--wind', ((i * 13) % 62) - 30 + 'px');
+      flake.style.setProperty('--offset', -(start * duration).toFixed(2) + 's');
+      flake.style.setProperty('--duration', duration + 's');
+      flakes.appendChild(flake);
+    }
+    flurry.appendChild(flakes);
+  }
+
+  function setSnow(visible, save = false) {
+    flurry.hidden = !visible;
+    snowButton.setAttribute('aria-pressed', String(visible));
+    const label = reducedMotion.matches ? '背景雪花' : '背景飘雪';
+    snowButton.setAttribute('aria-label', label);
+    snowButton.title = (visible ? '关闭' : '开启') + label;
+    if (!save) return;
+    tell(label + (visible ? '已开启' : '已关闭'));
+    try {
+      localStorage.setItem(snowKey, visible ? 'on' : 'off');
+    } catch {
+      // 禁止本地存储时仍可在本页开关雪花。
+    }
+  }
+
+  function loadSnow() {
+    let enabled = true;
+    try {
+      enabled = localStorage.getItem(snowKey) !== 'off';
+    } catch {
+      /* 按默认状态显示。 */
+    }
+    setSnow(enabled);
+  }
+
+  /* 近景与操作区之间留出空隙。两幅图都以 360 为基准宽度，
+     小屋与雪人的边界约占宽度的 3/4，高度从底部向上约 338 个单位。 */
+  function layoutSnowfield() {
+    const sky = document.querySelector('.sky');
+    const bounds = sky.getBoundingClientRect();
+    const controls = document.querySelector('.actions').getBoundingClientRect();
+    const boardBox = board.parentElement.getBoundingClientRect();
+    const margin = bounds.width < 600 ? 9 : 16;
+    const freeLeft = Math.min(controls.left, boardBox.left) - bounds.left;
+    const freeRight = bounds.right - Math.max(controls.right, boardBox.right);
+    const fromSide = (Math.min(freeLeft, freeRight) - margin) / 0.76;
+    const fromFoot = (bounds.bottom - Math.max(controls.bottom + 6, boardBox.bottom + 11) - margin) / 0.94;
+    const spare = Math.max(fromSide, fromFoot);
+    const width = Math.min(spare, bounds.width * 0.35, bounds.height * 0.34, 422);
+    sky.classList.toggle('pine-only', width < 54);
+    sky.style.setProperty('--subject', Math.round(Math.max(0, width)) + 'px');
+  }
+
   function updateTip() {
     clearTimeout(messageTimeout);
     const tip = $('tip');
@@ -124,6 +189,7 @@
     tick();
     updateTip();
     stage.dataset.state = round.state;
+    flurry.classList.toggle('still', round.state === 'running');
     cover.hidden = round.state !== 'paused';
     board.setAttribute('aria-hidden', String(!cover.hidden));
     if (round.state === 'ready') control(other, 'shuffle', 'shuffle', '换一盘');
@@ -595,6 +661,8 @@
         return appendRecords();
       case 'fullscreen':
         return toggleFull();
+      case 'snow':
+        return setSnow(flurry.hidden, true);
       case 'shuffle':
         return startLevel(round.level.id, keyboard);
       case 'choose':
@@ -697,10 +765,25 @@
     if (document.hidden) background();
   });
   window.addEventListener('pagehide', background);
-  window.addEventListener('storage', () => {
+  window.addEventListener('storage', (event) => {
+    if (event.key === snowKey || event.key === null) loadSnow();
     if (page === 'history') listHistory();
   });
   document.addEventListener('fullscreenchange', reflectFull);
   full.hidden = !(document.fullscreenEnabled && document.documentElement.requestFullscreen);
+  makeSnow();
+  loadSnow();
+  if (reducedMotion.addEventListener) {
+    reducedMotion.addEventListener('change', () => setSnow(!flurry.hidden));
+  }
   startLevel(1);
+  layoutSnowfield();
+  if (typeof ResizeObserver !== 'undefined') {
+    const watcher = new ResizeObserver(layoutSnowfield);
+    watcher.observe(document.querySelector('.sky'));
+    watcher.observe(stage);
+    watcher.observe(document.querySelector('.topbar'));
+  } else {
+    window.addEventListener('resize', layoutSnowfield);
+  }
 })();

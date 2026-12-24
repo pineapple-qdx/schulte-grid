@@ -1,9 +1,9 @@
 :root {
   color-scheme: light;
-  --ink: #1a3355;
-  --secondary: #546c8c;
-  --blue: #2062db;
-  --deep: #194fbd;
+  --ink: #153955;
+  --secondary: #446480;
+  --blue: #0466b8;
+  --deep: #0d5397;
   --line: #dfeaf8;
   --paper: #fff;
   --step: 6px;
@@ -32,7 +32,7 @@ body {
   min-height: 100%;
 }
 html {
-  background: #ebf6ff;
+  background: #e8f6ff;
 }
 body {
   font-family: var(--font);
@@ -128,59 +128,6 @@ svg {
   --dash: clamp(305px, calc(var(--side) * 0.66), 376px);
   --space: clamp(38px, 6vw, 99px);
 }
-.sky {
-  position: fixed;
-  overflow: hidden;
-  pointer-events: none;
-  inset: 0;
-  background:
-    radial-gradient(ellipse 57% 58% at 50% 48%, #f8fcff 0%, #eff8ff80 60%, transparent 100%),
-    linear-gradient(180deg, #e7f5ff 0%, #eaf6ff 55%, #d7edff 100%);
-}
-.sky > * {
-  position: absolute;
-}
-.clouds {
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  height: clamp(170px, 29vh, 360px);
-}
-.sky-cloud {
-  opacity: 0.78;
-}
-.sky-left {
-  top: 18%;
-  width: min(15%, 245px);
-  left: -3%;
-}
-.sky-right {
-  top: 25%;
-  width: min(11%, 220px);
-  right: -1.5%;
-  opacity: 0.76;
-}
-.plane {
-  left: -1%;
-  bottom: 9%;
-  width: min(14.6vw, 230px);
-  opacity: 0.9;
-}
-.sky-stars {
-  right: 2.5%;
-  bottom: 24%;
-  width: min(8.6vw, 132px);
-}
-@media (min-width: 1021px) and (max-width: 1380px) {
-  .plane {
-    width: 10.3vw;
-    bottom: 7%;
-  }
-  .sky-stars {
-    width: 7vw;
-    right: 1.3%;
-  }
-}
 .topbar {
   width: min(100%, 1260px);
   margin: 0 auto;
@@ -210,7 +157,7 @@ svg {
   font-weight: 800;
   line-height: 1.25;
   letter-spacing: 0.045em;
-  color: #1c385e;
+  color: #143d60;
 }
 .topbar nav {
   gap: 14px;
@@ -222,11 +169,12 @@ svg {
   font-size: 15px;
   font-weight: 600;
   border-radius: 24px;
-  color: #365379;
-  background: #ffffffdf;
+  color: #244e70;
+  background: #fffffff0;
   box-shadow:
-    0 2px 0 #c6dcf4,
-    0 4px 12px #699ace0a;
+    inset 0 0 0 1.5px #fff,
+    0 3px 0 #98c9e8,
+    0 5px 12px #5c97c01c;
 }
 .nav-link .icon {
   font-size: 16px;
@@ -294,12 +242,14 @@ svg {
   height: clamp(46px, calc(var(--dash) * 0.143), 54px);
   border-radius: 19px 19px 19px 6px;
   background: #fff;
-  box-shadow: 0 3px 0 #c3dff7;
+  box-shadow:
+    0 3px 0 #a6d4f0,
+    0 6px 14px #37699613;
   display: flex;
   align-items: center;
   justify-content: center;
   white-space: nowrap;
-  color: #32527a;
+  color: #26516f;
   font-size: clamp(14px, calc(var(--dash) * 0.046), 17px);
   font-weight: 600;
 }
@@ -321,12 +271,16 @@ svg {
   font-size: 1.2em;
 }
 .panel {
+  position: relative;
   border-radius: 28px;
   padding: calc(var(--dash) * 0.079) calc(var(--dash) * 0.082) calc(var(--dash) * 0.071);
-  background: #fff;
+  background: linear-gradient(165deg, #fff 24%, #f3fbff 100%);
   box-shadow:
-    0 var(--step) 0 #c3ddf5,
-    0 13px 28px #4879ba0f;
+    inset 0 0 0 3px #fff,
+    0 0 0 1px #afd9f3,
+    0 var(--step) 0 #aedaf3,
+    0 11px 1px -1px #88b8d96b,
+    0 18px 38px -5px #2a639c30;
 }
 .heading,
 .caption,
@@ -352,8 +306,8 @@ svg {
 }
 .size-badge {
   border-radius: 10px;
-  color: #1c5cca;
-  background: #e7f1ff;
+  color: #0d609e;
+  background: #def3ff;
   padding: 5px 12px;
   font-family: var(--digits);
   font-weight: 700;
@@ -375,7 +329,7 @@ svg {
 }
 .meta {
   padding-bottom: calc(var(--dash) * 0.056);
-  border-bottom: 2px dashed #e4edf8;
+  border-bottom: 2px dashed #d5eaf8;
 }
 .readouts {
   padding-top: calc(var(--dash) * 0.054);
@@ -398,7 +352,7 @@ svg {
   height: 48%;
   bottom: 11%;
   left: 33%;
-  background: #e7effa;
+  background: #d5eaf8;
 }
 .time {
   flex: 1;
@@ -434,7 +388,7 @@ svg {
   white-space: nowrap;
 }
 .target > strong {
-  color: #236cf3;
+  color: #0076ca;
   font-size: calc(var(--dash) * 0.13);
   line-height: 0.96;
   height: 0.96em;
@@ -463,14 +417,14 @@ svg {
 .track {
   flex: 1;
   min-width: 0;
-  background: #e9f1fb;
+  background: #ddecf7;
   border-radius: 99px;
   height: 10px;
   overflow: hidden;
 }
 .track > div {
   height: 100%;
-  background: #3a84fc;
+  background: linear-gradient(90deg, #0ca8df, #0973d5);
   width: 0;
   border-radius: 99px;
   transition: width 0.22s var(--ease);
@@ -478,7 +432,7 @@ svg {
 .count {
   display: flex;
   align-items: baseline;
-  color: #526d91;
+  color: #446480;
   gap: 7px;
   line-height: 1;
   font-size: 17px;
@@ -488,7 +442,7 @@ svg {
   font-weight: 400;
 }
 .count b {
-  color: #286def;
+  color: #0466ba;
 }
 .actions {
   margin-top: calc(var(--dash) * 0.068);
@@ -497,15 +451,16 @@ svg {
 .btn {
   border-radius: 17px;
   background: #fff;
-  color: #2c5691;
+  color: #1b557d;
   height: 56px;
   padding: 0 20px;
   gap: 9px;
   font-weight: 700;
   letter-spacing: 0.02em;
   box-shadow:
-    0 4px 0 #c0d8ef,
-    0 6px 13px #5288c814;
+    inset 0 0 0 1px #c9e6f8,
+    0 4px 0 #a0cdea,
+    0 7px 14px #396e9626;
   font-size: 17px;
 }
 .actions .btn {
@@ -520,11 +475,13 @@ svg {
   flex: 1;
 }
 .btn.primary {
-  background: linear-gradient(180deg, #276ff0, #205fe3);
+  background: linear-gradient(180deg, #0982cc 0%, #0574c9 15%, #0864be 100%);
   color: #fff;
   box-shadow:
-    0 5px 0 #154dbb,
-    0 8px 16px #1c70ed26;
+    inset 0 2px 0 #83dbf7,
+    inset 0 0 0 1.5px #0781d0,
+    0 5px 0 #0c529a,
+    0 9px 16px #2865ae33;
 }
 .btn .icon {
   stroke-width: 2.15;
@@ -534,7 +491,7 @@ svg {
   transform: translateY(2px);
 }
 .btn.primary:active:not(:disabled) {
-  box-shadow: 0 2px 0 #184fbf;
+  box-shadow: 0 2px 0 #104d91;
   transform: translateY(3px);
 }
 /* 方格按可用宽高中的较小值缩放。小格优先保留触控面积。 */
@@ -551,13 +508,16 @@ svg {
   --edge: clamp(5px, calc(var(--side) * 0.018), 11px);
   --cell-font: calc(var(--side) * 0.151);
   border-radius: var(--outer);
-  background: linear-gradient(150deg, #63abff 0%, #438dff 40%, #2872ed 97%);
+  background: linear-gradient(145deg, #79d7f7 0%, #56bef0 29%, #339be6 65%, #2580d6 100%);
   padding: var(--rim);
   box-shadow:
-    inset 0 3px 1px #ffffff59,
-    0 var(--edge) 0 #2162cd,
-    0 calc(var(--edge) + 10px) 30px #2a73dc26,
-    0 28px 65px #1f72db12;
+    inset 0 0 0 2px #b8eeff85,
+    inset 0 3px 0 #e3faffb3,
+    inset 0 -6px 10px #005fba22,
+    0 0 0 1px #54aee9,
+    0 var(--edge) 0 #1a6cbd,
+    0 calc(var(--edge) + 7px) 3px -2px #146aac21,
+    0 23px 38px -8px #2b6ea547;
 }
 .play-area[data-size='4'] {
   --cell-font: calc(var(--side) * 0.108);
@@ -600,15 +560,17 @@ svg {
 .tile {
   font: 700 var(--cell-font)/1 var(--digits);
   font-variant-numeric: tabular-nums;
-  color: #1d3659;
-  background: #fff;
+  color: #153956;
+  background: #fff linear-gradient(160deg, #fff 18%, #f8fdff 58%, #eef9ff);
   position: relative;
   border-radius: var(--round);
   isolation: isolate;
   align-self: stretch;
   box-shadow:
-    0 var(--key) 0 #c6defe,
-    0 calc(var(--key) + 2px) 2px #1c60c54a;
+    inset 0 0 0 2px #fff,
+    inset 0 calc(var(--key) * -1) 10px #d3f2ff5c,
+    0 var(--key) 0 #bbe4fa,
+    0 calc(var(--key) + 2px) 2px #1463a645;
   margin-bottom: var(--key);
   min-height: 0;
   min-width: 0;
@@ -643,7 +605,7 @@ svg {
   opacity: 0;
 }
 .board[data-mode='0'] .done {
-  background: #eaf4ff;
+  background: #d9f1ff;
   cursor: default;
 }
 .board[data-mode='1'] .done > span {
@@ -702,7 +664,7 @@ svg {
   justify-content: center;
   gap: 18px;
   border-radius: inherit;
-  background: linear-gradient(150deg, #579fff, #236bec);
+  background: linear-gradient(150deg, #278fcf, #1659a7);
   color: #fff;
   font-weight: 700;
   font-size: clamp(21px, calc(var(--side) * 0.055), 32px);
@@ -732,10 +694,10 @@ svg {
     transform: translateY(-1.5px);
   }
   .btn.primary:hover {
-    background: linear-gradient(180deg, #2369e9, #1856d8);
+    background: linear-gradient(180deg, #067bc1, #0752a5);
   }
   .tile:hover {
-    background-color: #f6fbff;
+    background: #f6fbff;
   }
 }
 
@@ -766,7 +728,7 @@ body.modal {
   animation: appear 0.2s var(--ease);
 }
 .dialog::backdrop {
-  background: #18396466;
+  background: #123f6361;
   backdrop-filter: blur(5px);
   -webkit-backdrop-filter: blur(5px);
 }
@@ -784,7 +746,7 @@ body.modal-fallback::after {
   content: '';
   position: fixed;
   inset: 0;
-  background: #18396466;
+  background: #123f6361;
   z-index: 4;
 }
 .dialog:not([open]) {
@@ -883,9 +845,9 @@ body.modal-fallback::after {
   gap: 4px;
 }
 .level.chosen {
-  background: #2369e9;
+  background: #0870ba;
   color: #fff;
-  box-shadow: 0 3px 0 #1e54c3;
+  box-shadow: 0 3px 0 #074d97;
 }
 .level .icon {
   position: absolute;
@@ -1242,15 +1204,6 @@ body.modal-fallback::after {
     padding-right: 4vw;
     --space: 4.6vw;
   }
-  .plane {
-    width: 8.4vw;
-    bottom: 5%;
-  }
-  .sky-stars {
-    right: 0.8%;
-    bottom: 12%;
-    width: 6.2vw;
-  }
 }
 /* 手机竖屏和窄窗口。上方信息，中央方格，下方操作。 */
 @media (max-width: 880px) and (orientation: portrait),
@@ -1295,25 +1248,6 @@ body.modal-fallback::after {
   }
   .nav-link .icon {
     font-size: 15px;
-  }
-  .sky-left {
-    top: 23%;
-    width: 28%;
-    left: -10%;
-  }
-  .sky-right {
-    top: 16%;
-    width: 23%;
-    right: -10%;
-  }
-  .plane,
-  .sky-stars {
-    display: none;
-  }
-  .clouds {
-    height: 20vh;
-    width: 160%;
-    left: -32%;
   }
   .stage {
     display: grid;
@@ -1386,7 +1320,7 @@ body.modal-fallback::after {
     padding: 4px 7px;
     font-size: clamp(12px, calc(var(--side) * 0.038), 15px);
     border-radius: 8px;
-    background: #d6eaff;
+    background: #eaf8ff;
   }
   .rule {
     font-size: clamp(13px, calc(var(--side) * 0.041), 16px);
@@ -1933,10 +1867,6 @@ body.modal-fallback::after {
     font-size: 15px;
     border-radius: 13px;
   }
-  .sky-stars,
-  .plane {
-    display: none;
-  }
 }
 @media (orientation: landscape) and (max-height: 504px) and (min-width: 530px) {
   .app {
@@ -1993,9 +1923,7 @@ body.modal-fallback::after {
   }
   .topbar .full,
   .nav-link span,
-  .coach,
-  .sky-stars,
-  .plane {
+  .coach {
     display: none;
   }
   .panel {
